@@ -1,0 +1,60 @@
+# claude-kit
+
+어느 저장소에서나 쓰는 개인 Claude Code 킷. 역할 에이전트·스킬·전역 규칙 절을 한 곳에 두고 `install.ps1`로 `~/.claude/`에 설치한다.
+
+## 들어 있는 것
+
+| 종류 | 이름 | 무엇 | 모델 |
+|---|---|---|---|
+| 역할 에이전트 | `scout` | 조사(웹·공식 문서·외부 도구) | Sonnet · 높음 |
+| | `explorer` | 저장소 훑기·대조(읽기만) | Sonnet · 높음 |
+| | `worker` | 정해진 대로 고치기 | Sonnet · 높음 |
+| | `builder` | 판단이 드는 만들기(문서 쓰기·설계·구현) | Opus · 보통 |
+| | `critic` | 비평·대안 비교·여러 문서 엮어 결론 | Opus · 보통 |
+| 리뷰어 | `security-reviewer` | 인증·비밀 값·입력·권한 점검(보고만) | Sonnet · 높음 |
+| 스킬 | `/team-roles` | 저장소에 역할 명단(`.claude/rules/roles.md`: 영역 표·띄우는 법·배정) 선언 | — |
+| | `/goldfish-review` | 맥락 없는 리뷰어 4명(critic)이 문서 허점을 찾고 사용자가 하나씩 정함 | — |
+| | `/interview-me` | 한 번에 하나씩 질문해 진짜 의도 뽑기 | — |
+| | `/source-driven` | 저장소 버전에 맞는 공식 문서를 근거로 구현 | — |
+| | `ux-deslop` | 웹 화면의 AI 티 재고 고치기(저장소별 프로필) | — |
+| | `onboarding`·`product-marketing` | 온보딩·제품 마케팅 맥락 문서 | — |
+| 전역 규칙 | `CLAUDE.md` | 작업 습관·결정 등급 뼈대·세션과 큰 문서·모델 고르기 | — |
+
+역할 체계는 세 축이다: **역할**(일의 종류, 위 에이전트) · **영역**(저장소의 어디서 — 저장소 `roles.md` 표) · **띄우는 법**(서브에이전트/하위 세션). 자세한 건 `skills/team-roles/SKILL.md`.
+
+## 설치
+
+```powershell
+git clone https://github.com/gosick237/claude-kit.git
+cd claude-kit
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -DryRun   # 무엇이 바뀌나 먼저 보기
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+- `agents/*.md` → `~/.claude/agents/`, `skills/*` → `~/.claude/skills/`, `licenses/*` → `~/.claude/licenses/`
+- `~/.claude/CLAUDE.md`는 `<!-- claude-kit:start -->` ~ `<!-- claude-kit:end -->` 사이만 바꾼다(그 밖은 그대로)
+- 바뀌는 파일은 먼저 `~/.claude/backups/claude-kit-<시각>/`에 백업
+- 킷에서 지운 항목은 `~/.claude/`에서 지우지 않는다(남은 사용자 스킬 이름만 알려 줌)
+
+## 고치는 흐름
+
+1. 이 저장소에서 고친다(`~/.claude/` 쪽을 직접 고치면 다음 설치 때 덮인다)
+2. `install.ps1` 실행
+3. 커밋·push
+
+## 저장소 판과 이름이 같을 때
+
+저장소 `.claude/agents/`·`.claude/skills/`에 같은 이름이 있으면 **그 저장소에서는 저장소 판이 이긴다**. 공통과 정말 다를 때만 저장소에 같은 이름으로 둔다.
+
+킷에 넣지 않은 것(저장소 구조에 묶임): `feature-plan`·`arch-sync`·`route-handoffs`(relay) — 저장소마다 레이어·작업 기록 꼴이 달라 각 저장소에 둔다. 나중에 "틀 + 저장소별 표"로 만들 후보.
+
+## 출처·라이선스
+
+| 항목 | 출처 | 라이선스 |
+|---|---|---|
+| `goldfish-review` | google/elephant-goldfish-model | Apache-2.0 (`skills/goldfish-review/LICENSE`, 수정 표시 README) |
+| `interview-me`·`source-driven` | addyosmani/agent-skills | MIT (각 폴더 `LICENSE`) |
+| `onboarding`·`product-marketing` | coreyhaines31/marketingskills | MIT (각 폴더 `LICENSE`) |
+| `ux-deslop` | heydamir/unslop | CC BY 4.0 (`skills/ux-deslop/NOTICE.md`) |
+| `security-reviewer` | affaan-m/ECC | MIT (`licenses/LICENSE-ECC`) |
+| 그 밖 | 직접 작성 | — |
