@@ -15,7 +15,7 @@ description: 프로젝트의 작업 방식을 읽고 역할 체계를 선언한�
 |---|---|---|
 | **역할** = 일의 종류 | `scout`·`explorer`·`worker`(sonnet·high), `builder`·`critic`(opus·medium) | `~/.claude/agents/` 한 벌. 저장소 `.claude/agents/`의 같은 이름 파일이 이김 — 정말 다를 때만 덮는다 |
 | **영역** = 어디서 | 레이어(기획·UX·개발·서버 등): 폴더·정하는 것/맡지 않는 것·**플레이북**·스킬·지킬 규칙·넘김 | 저장소 `roles.md` 영역 표. 브리프 첫 줄 `역할: … · 영역: … · 띄우는 법: …`, 방은 `layer` 인자 |
-| **플레이북** = 그 영역 전문가의 일하는 법 | 영역 하나에 스킬 하나: 상황마다 무엇을 어떤 순서로, 단계마다 부를 스킬·역할. 저장소 값은 그 스킬의 프로필 파일(예: `.claude/pm-profile.md`) | 킷 스킬(지금: 기획 → `pm`). 영역 표의 플레이북 칸이 가리키고, 그 영역으로 뜬 세션·`builder`가 맨 먼저 부른다 |
+| **플레이북** = 그 영역 전문가의 일하는 법 | 영역 하나에 스킬 하나: 상황마다 무엇을 어떤 순서로, 단계마다 부를 스킬·역할. 저장소 값은 그 스킬의 프로필 파일(예: `.claude/pm-profile.md`) | 킷 스킬(기획 → `pm`, UX → `ux`, 개발·front·back·서버 → `dev`). 영역 표의 플레이북 칸이 가리키고, 그 영역으로 뜬 세션·`builder`가 맨 먼저 부른다 |
 | **띄우는 법** | 서브에이전트(결과가 이번 턴에 필요) / 세션(따로 끝나는 일) | 띄울 때 고름. 세션 의무는 `roles.md` "세션으로 뜰 때" 한 곳 |
 
 - 어느 세션이든 어느 역할이든 연다. 최상위 세션은 역할이 없다(사람이 이끔)
@@ -29,7 +29,7 @@ description: 프로젝트의 작업 방식을 읽고 역할 체계를 선언한�
    - `CLAUDE.md`, `.claude/rules/*`(`paths:`로 특정 폴더에만 걸리는 규칙 포함), `HANDOFF.md`·`README.md` 목차, `.claude/agents/*`, `.claude/skills/` 목록, 최상위 폴더
    - 뽑을 것: 영역(폴더·맡는 일·스킬·규칙·넘김 방식), 기록 규칙, 결정 등급, 빌드·같이 쓰는 자원 규칙, 기존 에이전트, 이미 정한 모델 규칙
    - `~/.claude/agents/`에 공통 5개가 있는지, 저장소에 공통 역할과 같은 이름 파일(덮어쓰기)·옛 역할 파일이 있는지
-   - **사용자 단계 스킬**(`~/.claude/skills/`, 각 `SKILL.md` description)도 읽는다. 저장소에 없어도 영역에 맞는 스킬(예: 기획 ← `pm`·`feature-plan`·`product-marketing`·`onboarding`·`interview-me`)을 그 영역에 잇는다 — 깔려 있어도 명단에 없으면 그 영역 세션은 모른다
+   - **사용자 단계 스킬**(`~/.claude/skills/`, 각 `SKILL.md` description)도 읽는다. 저장소에 없어도 영역에 맞는 스킬(예: 기획 ← `pm`·`feature-plan`·`product-marketing`·`onboarding`·`interview-me`, UX ← `ux`·`ux-deslop`·`qa-round`, 개발 ← `dev`·`source-driven`·`qa-round`)을 그 영역에 잇는다 — 깔려 있어도 명단에 없으면 그 영역 세션은 모른다
    - 영역마다 플레이북 스킬이 있는지, 그 프로필 파일이 저장소에 있는지
 2. **초안**
    - `roles.md`: `templates/roles.md`의 빈칸(`<…>`)을 모두 채우거나 그 줄을 지운다. 영역 표는 프로젝트 말로
