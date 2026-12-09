@@ -31,6 +31,7 @@
 - 과업 파일(QA 써 보기용, UX가 씀): <경로>
 - QA 기록·이슈: <경로·라벨. qa-profile 링크>
 - 조사 기록 위치: <예: docs/2-ux/NN-<주제>.md>
+- 비교 제품(관문의 관례 조사 기본 대상, 3~5개): <예: 웹 채팅이면 Slack·Discord·Microsoft Teams, 이슈 도구면 Linear·GitHub>
 
 ## 시험·화면 보기
 - <예: qa-profile 시험 환경 링크, 폭·테마>
