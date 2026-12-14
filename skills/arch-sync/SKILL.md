@@ -65,7 +65,7 @@ Mermaid에서 파생한 **보는 그림**이다. 원본이 둘이 되지 않게,
 4. `archify` 스킬의 `finalize`를 `--repo-root`와 함께 돌린다. HTML·영수증은 `.archify/`에 두고 커밋하지 않는다(JSON에서 언제든 다시 만듦).
 5. archify가 없거나 실패하면 Mermaid까지만 하고 보고에 적는다. 문서 갱신은 막지 않는다.
 
-archify의 코드 자동 분석은 모든 언어를 지원하지 않는다. 여기서는 쓰지 않는다.
+archify의 코드 분석(`code-analysis`, ts·py·java·go·rust·c·cpp)은 모듈 의존·import 고리·큰 파일을 보는 다른 일이다. 이 절차에는 넣지 않고, 리팩터링 범위를 볼 때 볼 폴더를 좁혀 따로 돌린다.
 
 ## 4. 검사
 
