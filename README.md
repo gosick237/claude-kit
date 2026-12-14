@@ -18,8 +18,10 @@
 | | `/source-driven` | 저장소 버전에 맞는 공식 문서를 근거로 구현 | — |
 | | `ia` | 정보 구조: 화면 전체의 그릇·범위·이동 구조 점검(범위 지도 → 문제 표 → 안 비교, 저장소별 `.claude/ia-profile.md`) | — |
 | | `ux-deslop` | 웹 화면의 AI 티 재고 고치기(저장소별 프로필) | — |
+| | `/arch-sync` | 구성 문서(개발환경·인프라·시스템 구조)를 지난 기준 커밋 뒤 바뀐 코드에 맞추기, 큰 그림은 archify로, 문서 ↔ 코드 어긋남 보고(저장소별 `.claude/arch-profile.md`) | — |
 | | `/qa-round` | 테스터 한 회차: 1부 써 보기(명세 안 읽고 과업·휴리스틱·심각도) → 2부 명세 대조, 묶어서 이슈(저장소별 프로필) | — |
 | | `onboarding`·`product-marketing` | 온보딩·제품 마케팅 맥락 문서 | — |
+| 외부 스킬 | `/archify` | 구조도·흐름·시퀀스·DB 관계도 등을 혼자 열리는 HTML(SVG 내보내기)로. 저장소에는 안 넣고 `install.ps1`이 고정한 판을 받아 설치. Node 18+ 필요, 코드 자동 분석은 Kotlin 안 됨 | — |
 | 영역 플레이북 | `pm` | 기획 영역 입구: 상황별 순서(현황·발견·조사·우선순위·포지셔닝·명세)와 부를 스킬·역할(저장소별 기획 프로필 `.claude/pm-profile.md`) | — |
 | | `ux` | UX 영역 입구: 기획 넘김·불편·QA 이슈·관례 조사·배치 대안·문구·첫 경험(저장소별 `.claude/ux-profile.md`) | — |
 | | `dev` | 개발 영역 입구: 구현·버그·처음 쓰는 API·가능 여부 시험·리뷰·구조 문서·스키마·배포(저장소별 `.claude/dev-profile.md`) | — |
@@ -39,6 +41,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 - `agents/*.md` → `~/.claude/agents/`, `skills/*` → `~/.claude/skills/`, `licenses/*` → `~/.claude/licenses/`
 - `~/.claude/CLAUDE.md`는 `<!-- claude-kit:start -->` ~ `<!-- claude-kit:end -->` 사이만 바꾼다(그 밖은 그대로)
+- `archify`는 GitHub 정식 배포 파일을 받아 SHA-256을 확인한 뒤 설치한다(인터넷 필요, 이미 그 판이면 건너뜀). 판을 올릴 땐 `install.ps1`의 판·해시 두 줄을 고친다
 - 바뀌는 파일은 먼저 `~/.claude/backups/claude-kit-<시각>/`에 백업
 - 킷에서 지운 항목은 `~/.claude/`에서 지우지 않는다(남은 사용자 스킬 이름만 알려 줌)
 
@@ -52,7 +55,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 저장소 `.claude/agents/`·`.claude/skills/`에 같은 이름이 있으면 **그 저장소에서는 저장소 판이 이긴다**. 공통과 정말 다를 때만 저장소에 같은 이름으로 둔다.
 
-킷에 넣지 않은 것(저장소 구조에 묶임): `arch-sync`·`route-handoffs`(relay) — 저장소마다 구조·작업 기록 꼴이 달라 각 저장소에 둔다. 나중에 "틀 + 저장소별 표"로 만들 후보. `feature-plan`은 2026-12-09에 "절차 + 기획 프로필"로 킷에 들어왔다(스크립트까지 붙은 저장소 판은 같은 이름으로 그 저장소에 남겨 둬도 됨).
+킷에 넣지 않은 것(저장소 구조에 묶임): `route-handoffs`(relay) — 저장소마다 작업 기록 꼴이 달라 각 저장소에 둔다. 나중에 "틀 + 저장소별 표"로 만들 후보. `arch-sync`는 2026-12-14에 "절차 + 구성 문서 프로필"로 들어왔다 — 옛 저장소 판이 남은 곳은 프로필을 만든 뒤 지운다. `feature-plan`은 2026-12-09에 "절차 + 기획 프로필"로 킷에 들어왔다(스크립트까지 붙은 저장소 판은 같은 이름으로 그 저장소에 남겨 둬도 됨).
 
 플레이북은 영역 이름이 저장소마다 달라도(front·back·서버 등) 가장 가까운 것을 영역 표에 잇는다. 셋에 안 맞는 영역(운영·배포 등)은 `없음`.
 
@@ -64,5 +67,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 | `interview-me`·`source-driven` | addyosmani/agent-skills | MIT (각 폴더 `LICENSE`) |
 | `onboarding`·`product-marketing` | coreyhaines31/marketingskills | MIT (각 폴더 `LICENSE`) |
 | `ux-deslop` | heydamir/unslop | CC BY 4.0 (`skills/ux-deslop/NOTICE.md`) |
+| `archify` | tt-a1i/archify | Apache-2.0 (받아서 설치, 고치지 않음 — 라이선스는 설치된 폴더에) |
 | `security-reviewer` | affaan-m/ECC | MIT (`licenses/LICENSE-ECC`) |
+| `arch-sync` | 직접 작성. 문서 ↔ 코드 어긋남 보고 방식만 google/elephant-goldfish-model에서 | — |
 | 그 밖 | 직접 작성 | — |

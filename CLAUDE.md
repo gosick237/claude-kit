@@ -32,6 +32,12 @@
 - 공통 역할(일의 종류)은 `~/.claude/agents/`의 `scout`(조사)·`explorer`(훑기·대조)·`worker`(정해진 수정)·`builder`(판단이 드는 만들기, Opus)·`critic`(비평·대안 비교, Opus), 프로젝트 무관 리뷰어 `security-reviewer`. 서브에이전트로도 하위 세션으로도 띄운다. 하위 세션의 모델도 그 역할 파일 값(강도는 역할 파일 값과 띄운 세션 강도 중 낮은 쪽), 최상위 세션은 사람이 정함. 하위 세션 제목은 영역이 있으면 `<영역>: <일>`. 하위 세션 아래 하위 세션은 하나까지. 기본 제공 `Explore`·`general-purpose`는 모델을 안 주면 부른 세션 모델을 물려받으므로 대신 이 역할 이름으로 부른다(꼭 쓰면 `model`을 적는다)
 - 저장소에 역할 명단(`.claude/rules/roles.md`)이 없고 여러 조각으로 나눌 일이 생기면, `/team-roles`(사용자 전역 스킬)로 역할을 선언하자고 한 번 제안한다
 
+## 그림·구조도 (archify)
+
+- [archify explainer: on-demand]
+- 결과물은 작업 폴더의 `.archify/`에 생긴다. 커밋하기 전에 저장소 `.gitignore`에 있는지 본다
+- 새 판은 킷 `install.ps1`의 판·해시를 고쳐 올린다. 스킬이 알려 주는 업데이트 명령으로 `~/.claude/skills/archify`를 직접 올리지 않는다
+
 ## 이 절의 원본
 
 이 절은 개인 킷 저장소(`claude-kit`)의 `CLAUDE.md`에서 `install.ps1`이 설치한다. 고칠 땐 킷에서 고치고 다시 설치한다(여기서 직접 고치면 다음 설치 때 덮임).
