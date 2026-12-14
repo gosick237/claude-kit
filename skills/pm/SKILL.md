@@ -25,6 +25,7 @@ description: 기획(PM) 영역 플레이북 — 기획 영역으로 뜬 세션·
 | **시장·경쟁·대안을 알아야 함** | 조사 갈래를 나눠 `scout` 병렬([references/research.md](references/research.md)) → 결론은 내가, 프로필의 조사 기록 위치에 | 포지셔닝이나 우선순위로 |
 | **누구에게 무엇이라 말할지**(대상·포지셔닝·경쟁 대비) | `product-marketing`(맥락 문서) | 성공 기준에 반영 |
 | **처음 쓰는 사람이 안 붙음**(첫 경험·활성화) | `onboarding` → 기획 몫(목표 행동·성공 기준)만 문서에, 화면은 UX로 | 기능을 정함 |
+| **후보가 하나뿐이거나 막힘** | 넓히기와 좁히기를 나눈다. 넓힐 땐 셋 중 하나: "어떻게 하면 ~할까" 질문 · 사용자가 끝내려는 일로 다시 보기 · "어떻게 하면 최악이 될까" 뒤집기 → 좁힐 땐 우선순위(2-3) | 후보 목록으로 |
 | **후보가 여럿, 순서를 정해야 함** | 우선순위(2-3) → 로드맵은 순서·의존만(날짜 없음, 프로필이 정하면 따름) | 사용자 결정(A) |
 | **기능을 정함 — 넣기·바꾸기·빼기** | `feature-plan` | 넘김 |
 | **큰 기획 변경을 마침**(새 개념·범위·판 이동) | `goldfish-review` | 지적은 사용자가 하나씩 |
@@ -85,3 +86,5 @@ description: 기획(PM) 영역 플레이북 — 기획 영역으로 뜬 세션·
 ## 출처
 
 구조 아이디어만 빌리고 문장은 직접 썼다: 상황별 시작 경로(deanpeters/Product-Manager-Skills, CC BY-NC-SA — 문장 안 씀), 단계 끝에 다음을 추천하는 체인(phuryn/pm-skills, MIT), 발견→정의→개발→전달→측정 뼈대(product-on-purpose/pm-skills, Apache-2.0). 작은 팀엔 ICE가 가볍다는 비교는 2차 자료(2026-12-09 조사).
+
+접근성 확인·요구 등급·질문 구분·넓히기 틀은 anthropics/knowledge-work-plugins(Apache-2.0)의 accessibility-review·write-spec·product-brainstorming에서 아이디어만 빌리고 문장은 직접 썼다(2026-12-14).
