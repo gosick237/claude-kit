@@ -1,6 +1,6 @@
 # 관례 — 웹 앱 메뉴·목록·문구·이름·접근성
 
-`ux` 관문(1-1)의 1단계 "메뉴 전체 다시 보기"가 쓰는 판단 기준. 디자인 시스템·플랫폼 지침·제품 도움말을 2026-12 조사해 요약했다(`scout` 3갈래). 근거는 줄 끝 `[n]` → 맨 아래 출처. **이 파일은 일반 관례다 — 이번 자리의 비슷한 제품 조사(관문 2단계)를 대신하지 않는다.** 프로젝트 값(비교 제품·문구 원칙)은 저장소 `.claude/ux-profile.md`.
+`ux` 관문(1-1)의 1단계 "메뉴 전체 다시 보기"가 쓰는 판단 기준. 디자인 시스템·플랫폼 지침·제품 도움말을 2026-12 조사해 요약했다(`scout` 3갈래). 근거는 줄 끝 `[n]` → 맨 아래 출처. **이 파일은 일반 관례다 — 이번 자리의 비슷한 제품 조사(관문 2단계)를 대신하지 않는다.** 화면 글 쓰는 법은 `ux-writing`이 원본. 프로젝트 값(비교 제품·문구 원칙)은 저장소 `.claude/ux-profile.md`.
 
 표시: 출처가 그렇게 말함은 그냥 적고, 출처끼리 엇갈리거나 우리가 고른 기본값은 **기본값:**으로 적는다.
 
@@ -40,14 +40,7 @@
 
 ## 5. 문구 꼴
 
-- **동사 + 대상**으로 짧게: "링크 복사", "알림 끄기", "방 나가기". 명사형("새 방")보다 동사형("방 만들기") [3][10][21][22]
-- **같은 동작은 제품 어디서나 같은 말** [10]. 일관성과 명확성이 부딪치면 명확성 [10]
-- 짧게가 목표는 아니다 — 모호한 한 단어보다 분명한 세 단어 [23]
-- 단추·메뉴 항목 끝에 마침표 등 구두점을 붙이지 않는다 [10][21]
-- **괄호 설명을 이름에 붙이지 않는다.** 설명이 필요하면 이름이 하는 일을 말하게 고치거나, 설명을 이름 밖(행 왼쪽 설명·툴팁·설정 화면)에 둔다 — GitHub Danger Zone은 왼쪽 설명 + 오른쪽 단추 [19]. 조사한 채팅 앱 라벨에서 괄호 설명은 못 봤다 [14]–[18]
-- **말줄임표 `…`**: 데스크톱 OS 관례다. Apple은 "끝내려면 추가 입력·선택이 더 필요한 항목"(보통 대화상자가 열림) [3], GNOME은 확인이 필요한 항목까지 [23]. Microsoft 문체 지침은 예외 외엔 쓰지 말라 하고 [24], Primer는 라벨 끝 구두점을 쓰지 말라 한다 [10]. 조사한 채팅·협업 앱 라벨에선 못 봤다 [14]–[20]
-  - **기본값:** 웹 앱 메뉴·단추엔 `…`를 쓰지 않는다. 대화상자가 열린다는 건 라벨이 아니라 열리는 화면이 알린다. 진행 중 표시("저장하는 중…")는 별개
-- 한국어 UI 관례(국내 서비스의 `…`·"~하기" 꼴)는 조사하지 않았다 — 필요하면 관문 2단계에서 국내 제품을 넣는다
+`ux-writing`의 [by-type](../../ux-writing/references/by-type.md) 2절(버튼·링크·메뉴 항목)이 원본이다 — 동사 + 대상, 같은 동작 같은 말, 구두점·괄호 설명·`…` 없음. 여기 다시 적지 않는다.
 
 ## 6. 이름 짓기
 
@@ -102,10 +95,7 @@
 18. Linear, Projects — https://linear.app/docs/projects
 19. GitHub Docs, Setting repository visibility — https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
 20. GitHub Docs, Deleting a repository / Archiving — https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository , https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories
-21. Atlassian, Language and grammar — https://atlassian.design/foundations/content/language-and-grammar
-22. Shopify Polaris, Button(옛 주소) — https://polaris.shopify.com/components/actions/button
-23. GNOME HIG, Writing style — https://developer.gnome.org/hig/guidelines/writing-style.html
-24. Microsoft Style Guide, Ellipses — https://learn.microsoft.com/en-us/style-guide/punctuation/ellipses
+21–24. (문구 꼴 출처 — `ux-writing` by-type으로 옮김)
 25. NN/g, 10 usability heuristics — https://www.nngroup.com/articles/ten-usability-heuristics/
 26. NN/g, Information scent — https://www.nngroup.com/articles/information-scent/
 27. Material Design 1, Writing(구판) — https://m1.material.io/style/writing.html

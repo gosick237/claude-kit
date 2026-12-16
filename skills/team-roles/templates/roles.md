@@ -4,6 +4,7 @@
 
 ## 역할 = 일의 종류 (`~/.claude/agents/`, 고르는 기준은 각 description)
 - `scout` 조사 · `explorer` 훑기·대조 · `worker` 정해진 수정 · `builder` 판단이 드는 만들기 · `critic` 비평·대안 비교·여러 문서 엮어 결론
+- 프로젝트 무관 리뷰어(보고만): `security-reviewer` 보안 · `ux-writer` 화면 문구(화면마다 하나, 화면이 있는 프로젝트만)
 - 이 프로젝트 전용: <기존 리뷰어 등과 언제 부르나(규칙 파일 링크). 없으면 이 줄을 지운다>
 - 이 프로젝트에서 덮은 공통 역할: <저장소 `.claude/agents/`에 같은 이름으로 둔 것과 이유. 없으면 "없음">
 - 기본 제공 `Explore`·`general-purpose`는 쓰지 않는다(모델을 안 주면 부른 세션 모델을 물려받음). 꼭 쓰면 `model`을 적는다
