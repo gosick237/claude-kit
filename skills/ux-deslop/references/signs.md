@@ -1,6 +1,6 @@
 # AI 티 목록
 
-heydamir/unslop `references/signs.md`(CC BY 4.0)를 옮기고 묶은 것. 화면 종류별로 해당 없는 묶음은 건너뛴다(도구 화면이면 "랜딩" 묶음 건너뜀). 프로필의 **지킬 것**에 걸리면 티로 세지 않는다.
+heydamir/unslop `references/signs.md`(CC BY 4.0)를 옮기고 묶은 것. 화면 종류별로 해당 없는 묶음은 건너뛴다(도구 화면이면 "랜딩" 묶음 건너뜀). 프로필의 **지킬 것**에 걸리면 티로 세지 않는다. 목록은 웹·앱 공통이고 CSS 이름은 웹의 예다 — 안드로이드에서 무엇을 볼지는 [measure-android](measure-android.md) 6.
 
 각 줄: 티 → 고치는 쪽.
 

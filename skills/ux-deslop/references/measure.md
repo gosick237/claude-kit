@@ -1,4 +1,6 @@
-# 재는 법
+# 재는 법 — 웹
+
+안드로이드 앱은 [measure-android.md](measure-android.md).
 
 스크린샷은 줄어 보이고 사람 눈은 0.5px·600/700 차이를 못 본다. 판단은 **계산된 스타일의 분포**로 한다. 도우미 [measure.js](measure.js)를 페이지에 붙여 넣으면 `window.DS`가 생긴다(내장 브라우저 `javascript_tool`, 또는 DevTools 콘솔). 페이지·코드를 바꾸지 않는다(미리보기는 스타일을 잠시 바꾸고 `DS.restore()`로 되돌림).
 

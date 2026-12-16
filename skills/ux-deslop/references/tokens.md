@@ -55,3 +55,12 @@ heydamir/unslop `references/tokens.md`·`cjk.md`(CC BY 4.0)의 기본값을 정�
 - hover·누름·켜고 끄기 120–180ms, 메뉴·도움말 160–220ms, 들어옴·배치 300–500ms
 - 차례로 나타남 40–60ms 간격, 여섯 개까지. 들어올 때 6–12px 올라옴, 누름 0.97–0.98
 - transform·opacity·color만. 움직임 줄이기면 0
+
+## 모바일 앱 (안드로이드 Material 3)
+위 간격 단계·글자 단계 수·둥글기 세 단·색·움직임은 앱에도 그대로 쓰고 px를 dp·sp로 읽는다. **웹 화면에만 맞는 값**(사이드바, 페이지 여백, 줄 높이 32–36, 히어로, hover)은 쓰지 않는다. 프로젝트 토큰 → 아래 기본값 순.
+
+- 누르는 것: 터치 48dp 이상(https://developer.android.com/guide/topics/ui/accessibility/apps). 보이는 크기는 더 작아도 된다 — 프로젝트가 정한 하한이 있으면 그 값
+- 크기를 안 적은 글의 Material 기본값(크기/줄 높이 sp): headlineSmall 24/32 · titleLarge 22/28 · titleMedium 16/24 · bodyLarge 16/24 · bodyMedium 14/20 · bodySmall 12/16 · labelLarge 14/20 · labelMedium 12/16 · labelSmall 11/16. title 작은 둘과 label은 굵기 Medium(https://developer.android.com/develop/ui/compose/designsystems/material3). 버튼 글자는 labelLarge. 앱의 `Typography`가 덮었으면 그 값
+- 둥글기 기본 단계: 4 · 8 · 12 · 16 · 28 · 완전 둥금(https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ShapeTokens.kt)
+- 폭 구분: 600dp 미만이 보통 폰, 600–840 중간, 그 위 넓음(https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes)
+- iOS 값은 확인하지 못했다
