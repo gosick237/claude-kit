@@ -33,6 +33,12 @@
 - 공통 역할(일의 종류)은 `~/.claude/agents/`의 `scout`(조사)·`explorer`(훑기·대조)·`worker`(정해진 수정)·`builder`(판단이 드는 만들기, Opus)·`critic`(비평·대안 비교, Opus), 프로젝트 무관 리뷰어 `security-reviewer`. 서브에이전트로도 하위 세션으로도 띄운다. 하위 세션의 모델도 그 역할 파일 값(강도는 역할 파일 값과 띄운 세션 강도 중 낮은 쪽), 최상위 세션은 사람이 정함. 하위 세션 제목은 영역이 있으면 `<영역>: <일>`. 하위 세션 아래 하위 세션은 하나까지. 기본 제공 `Explore`·`general-purpose`는 모델을 안 주면 부른 세션 모델을 물려받으므로 대신 이 역할 이름으로 부른다(꼭 쓰면 `model`을 적는다)
 - 저장소에 역할 명단(`.claude/rules/roles.md`)이 없고 여러 조각으로 나눌 일이 생기면, `/team-roles`(사용자 전역 스킬)로 역할을 선언하자고 한 번 제안한다
 
+## 인계 메모·일감·큰 결정 (work-map)
+
+- 인계 메모(`HANDOFF.md`)는 입구다: 0 원칙 · 1 한 줄 · 2 흐름(지금·다음·나중, 칸마다 3줄 + 원본 링크) · 3 어디를 보나 · 4 계정·진행 · 5 기준점, 80줄 안. 칸별 규칙은 `~/.claude/rules/handoff.md`(HANDOFF를 읽거나 고칠 때 자동으로 읽힘). 열린 넘김 수·최근 상태는 손으로 적지 않는다(세션 시작 훅·지도가 줌)
+- 저장소에 `.claude/work-map.json`이 있으면 "이 번호 관련 전부"·열린 넘김은 grep 전에 `node ~/.claude/skills/work-map/scripts/map.mjs show <번호>`·`open`부터
+- 큰 기획 결정(범위 이동, 방향·구조를 바꾸는 것, 옛 큰 결정 뒤집기)은 저장소 결정 기록에 더해 ADR 한 장(꼴은 `~/.claude/rules/adr.md`, `adr/` 폴더를 다룰 때 자동으로 읽힘). 작은 결정은 작업 기록으로 충분
+
 ## 그림·구조도 (archify)
 
 - [archify explainer: on-demand]

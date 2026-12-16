@@ -1,4 +1,4 @@
-﻿# claude-kit 설치: 이 저장소의 agents·skills·CLAUDE.md 절을 ~/.claude 로 맞춘다.
+﻿# claude-kit 설치: 이 저장소의 agents·skills·rules·CLAUDE.md 절을 ~/.claude 로 맞춘다.
 # 사용: powershell -ExecutionPolicy Bypass -File .\install.ps1 [-DryRun]
 # - 바뀌는 파일은 먼저 ~/.claude/backups/claude-kit-<시각>/ 에 백업한다
 # - ~/.claude/CLAUDE.md 는 <!-- claude-kit:start --> ~ <!-- claude-kit:end --> 사이만 바꾼다(그 밖의 내용은 그대로)
@@ -52,6 +52,14 @@ $licRoot = Join-Path $kit 'licenses'
 if (Test-Path $licRoot) {
     Get-ChildItem $licRoot -File | ForEach-Object {
         Sync-File $_.FullName (Join-Path $home2 "licenses\$($_.Name)")
+    }
+}
+
+# 2-2. rules/*.md -> ~/.claude/rules/ (사용자 규칙. paths: 머리말이 있으면 그 경로 파일을 다룰 때만 읽힘)
+$rulesRoot = Join-Path $kit 'rules'
+if (Test-Path $rulesRoot) {
+    Get-ChildItem $rulesRoot -Filter *.md | ForEach-Object {
+        Sync-File $_.FullName (Join-Path $home2 "rules\$($_.Name)")
     }
 }
 

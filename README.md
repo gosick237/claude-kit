@@ -11,6 +11,7 @@
 | | `worker` | 정해진 대로 고치기 | Sonnet · 높음 |
 | | `builder` | 판단이 드는 만들기(문서 쓰기·설계·구현) | Opus · 보통 |
 | | `critic` | 비평·대안 비교·여러 문서 엮어 결론 | Opus · 보통 |
+| | `mapper` | 일감 지도의 값싼 손(문서 한 줄 요약·넘김 판정, work-map이 띄움) | Haiku · 낮음 |
 | 리뷰어 | `security-reviewer` | 인증·비밀 값·입력·권한 점검(보고만) | Sonnet · 높음 |
 | 스킬 | `/team-roles` | 저장소에 역할 명단(`.claude/rules/roles.md`: 영역 표·띄우는 법·배정) 선언 | — |
 | | `/goldfish-review` | 맥락 없는 리뷰어 4명(critic)이 문서 허점을 찾고 사용자가 하나씩 정함 | — |
@@ -20,6 +21,7 @@
 | | `ux-deslop` | 웹 화면의 AI 티 재고 고치기(저장소별 프로필) | — |
 | | `/arch-sync` | 구성 문서(개발환경·인프라·시스템 구조)를 지난 기준 커밋 뒤 바뀐 코드에 맞추기, 큰 그림은 archify로, 문서 ↔ 코드 어긋남 보고(저장소별 `.claude/arch-profile.md`) | — |
 | | `/qa-round` | 테스터 한 회차: 1부 써 보기(명세 안 읽고 과업·휴리스틱·심각도) → 2부 명세 대조, 묶어서 이슈(저장소별 프로필) | — |
+| | `/work-map` | 일감 지도: 번호 정의·언급, worklog 넘김 처리 여부, 이슈 닫힘을 스크립트로 모으고 문서 한 줄 요약은 Haiku로. 세션 시작 한 줄 훅 | — |
 | | `/task-triage` | worklog·메모에 흩어진 일감(`⇢` 줄·남은 일·이슈 번호)을 모아 처리 안 된 것만 받는 쪽별 표로, 받는 쪽마다 새 세션 제안(저장소 `CLAUDE.md` worklog 절을 읽음, 프로필 없음) | — |
 | | `onboarding`·`product-marketing` | 온보딩·제품 마케팅 맥락 문서 | — |
 | 외부 스킬 | `/archify` | 구조도·흐름·시퀀스·DB 관계도 등을 혼자 열리는 HTML(SVG 내보내기)로. 저장소에는 안 넣고 `install.ps1`이 고정한 판을 받아 설치. Node 18+ 필요, 코드 자동 분석은 Kotlin 안 됨 | — |
@@ -27,6 +29,8 @@
 | | `ux` | UX 영역 입구: 기획 넘김·불편·QA 이슈·관례 조사·배치 대안·문구·첫 경험(저장소별 `.claude/ux-profile.md`) | — |
 | | `dev` | 개발 영역 입구: 구현·버그·처음 쓰는 API·가능 여부 시험·리뷰·구조 문서·스키마·배포(저장소별 `.claude/dev-profile.md`) | — |
 | | `/feature-plan` | 기능 한 건을 레이어 순서대로 기획 문서에 넣기·바꾸기·빼기(같은 기획 프로필) | — |
+| 사용자 규칙 | `rules/handoff.md` | 인계 메모(HANDOFF) 꼴·작성 규칙 — `paths: HANDOFF.md`, 그 파일을 다룰 때만 읽힘 | — |
+| | `rules/adr.md` | 큰 기획 결정의 ADR 꼴 — `paths: **/adr/**` | — |
 | 전역 규칙 | `CLAUDE.md` | 작업 습관·결정 등급 뼈대·세션과 큰 문서·모델 고르기 | — |
 
 역할 체계는 세 축이다: **역할**(일의 종류, 위 에이전트) · **영역**(저장소의 어디서 — 저장소 `roles.md` 표) · **띄우는 법**(서브에이전트/하위 세션). 영역마다 그 영역 전문가의 일하는 법은 **플레이북** 스킬(기획 → `pm`, UX → `ux`, 개발 → `dev`)이 맡고, 영역 표의 플레이북 칸이 가리킨다. 자세한 건 `skills/team-roles/SKILL.md`.
@@ -40,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -DryRun   # 무엇이 바
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-- `agents/*.md` → `~/.claude/agents/`, `skills/*` → `~/.claude/skills/`, `licenses/*` → `~/.claude/licenses/`
+- `agents/*.md` → `~/.claude/agents/`, `skills/*` → `~/.claude/skills/`, `rules/*.md` → `~/.claude/rules/`, `licenses/*` → `~/.claude/licenses/`
 - `~/.claude/CLAUDE.md`는 `<!-- claude-kit:start -->` ~ `<!-- claude-kit:end -->` 사이만 바꾼다(그 밖은 그대로)
 - `archify`는 GitHub 정식 배포 파일을 받아 SHA-256을 확인한 뒤 설치한다(인터넷 필요, 이미 그 판이면 건너뜀). 판을 올릴 땐 `install.ps1`의 판·해시 두 줄을 고친다
 - 바뀌는 파일은 먼저 `~/.claude/backups/claude-kit-<시각>/`에 백업
@@ -70,5 +74,6 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 | `ux-deslop` | heydamir/unslop | CC BY 4.0 (`skills/ux-deslop/NOTICE.md`) |
 | `archify` | tt-a1i/archify | Apache-2.0 (받아서 설치, 고치지 않음 — 라이선스는 설치된 폴더에) |
 | `security-reviewer` | affaan-m/ECC | MIT (`licenses/LICENSE-ECC`) |
+| `work-map` | 직접 작성. 캐시 키·신뢰도 구분 발상만 safishamsi/graphify(코드는 안 가져옴) | — |
 | `arch-sync` | 직접 작성. 문서 ↔ 코드 어긋남 보고 방식만 google/elephant-goldfish-model에서 | — |
 | 그 밖 | 직접 작성 | — |
