@@ -28,6 +28,30 @@ flowchart LR
 
 세션은 그 영역의 **먼저 읽을 스킬**(아래 표의 굵은 것)부터 읽는다. 하위 세션에 맡길 땐 브리프 첫 줄에 `스킬: <먼저 읽을 스킬> · 영역: <영역> · 띄우는 법: 세션`을 적는다. 만든 쪽은 자기 것을 통과시키지 않고, 마지막 승인은 사용자가 한다.
 
+## 작업 순서
+
+새 기능 하나는 이렇게 돈다. 파란 네모는 세션이 스킬로, 초록 둥근 칸은 에이전트가, 노란 육각형은 사용자가 한다.
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "padding": 7}}}%%
+flowchart LR
+  a["1 범위<br/>feature-plan"]:::s
+  b{{"2 바뀔 곳<br/>확인"}}:::u
+  c["3 흐름과 구조<br/>screen-design<br/>information-<br/>architecture"]:::s
+  d["4 목업과 설계서<br/>ux-writing<br/>visual-design"]:::s
+  e["5 구현과 시험<br/>implementation"]:::s
+  f(["6 보안 점검<br/>security-<br/>reviewer"]):::a
+  g["7 화면별 검수<br/>screen-design"]:::s
+  h{{"8 합치기<br/>허락"}}:::u
+  a --> b --> c --> d --> e --> f --> g --> h
+  classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
+  classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
+  classDef u fill:#ffedc7,stroke:#c77d11,color:#111
+  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
+```
+
+종류별 순서와 예시: [새 기능](docs/pipelines.md#1-새-기능) · [화면 문구 고치기](docs/pipelines.md#2-화면-문구-고치기) · [색과 글자 체계 바꾸기](docs/pipelines.md#3-색과-글자-체계-바꾸기) · [로고와 앱 아이콘](docs/pipelines.md#4-로고와-앱-아이콘) · [캐릭터 그림](docs/pipelines.md#5-캐릭터-그림) · [장면 그림](docs/pipelines.md#6-장면-그림) · [버그 고치기](docs/pipelines.md#7-버그-고치기) · [만든 화면 검수](docs/pipelines.md#8-만든-화면-검수) · [큰 결정 전 검토](docs/pipelines.md#9-큰-결정-전-검토)
+
 ## 스킬: 영역별 목록
 
 ### 기획
