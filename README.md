@@ -8,45 +8,96 @@
 
 새로 만들거나 고칠 땐 [작성 가이드](docs/authoring.md)를 먼저 본다.
 
-## 에이전트
+## 한눈에 보기
 
-| 이름 | 들고 오는 결과 |
-|---|---|
-| `web-researcher` | 출처가 달린 조사 |
-| `repo-explorer` | 저장소를 훑고 대조한 결론 |
-| `design-reviewer` | 기획·설계·화면 시안의 허점, 대안 비교, 그림 판정 |
-| `copy-reviewer` | 화면 하나의 문구 지적 |
-| `security-reviewer` | 보안 지적 |
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 28, "padding": 8}}}%%
+flowchart LR
+  subgraph flow["세션이 스킬로 만들고 고침"]
+    direction LR
+    plan["<b>기획</b><br/>product-planning<br/>feature-plan<br/>interview-me<br/>product-marketing<br/>onboarding"]
+    ux["<b>UX</b><br/>screen-design<br/>information-architecture<br/>ux-writing<br/>visual-design<br/>brand-design<br/>asset-gen<br/>ux-deslop"]
+    dev["<b>개발</b><br/>implementation<br/>source-driven<br/>arch-sync<br/>archify"]
+    check["<b>검토</b><br/>goldfish-review<br/>qa-round"]
+    plan --> ux --> dev --> check
+    check -. "고칠 것" .-> ux
+  end
+  agents["<b>에이전트</b><br/>web-researcher<br/>repo-explorer<br/>design-reviewer<br/>copy-reviewer<br/>security-reviewer"]
+  flow -- "조사와<br/>검토를<br/>맡김" --> agents
+```
+
+세션은 그 영역의 **먼저 읽을 스킬**(아래 표의 굵은 것)부터 읽는다. 하위 세션에 맡길 땐 브리프 첫 줄에 `스킬: <먼저 읽을 스킬> · 영역: <영역> · 띄우는 법: 세션`을 적는다. 만든 쪽은 자기 것을 통과시키지 않고, 마지막 승인은 사용자가 한다.
+
+## 스킬: 영역별 목록
+
+### 기획
+
+| 이름 | 설명 | 이어지는 것 |
+|---|---|---|
+| **`product-planning`** | 다음에 무엇을 만들지 정할 때, 상황에 맞는 순서를 알려 준다. | `interview-me`, `product-marketing`, `onboarding`, `feature-plan`을 부름. 로고가 필요하면 `brand-design`으로 |
+| `feature-plan` | 정한 기능 하나를 기획 문서들에 빠짐없이 넣거나 바꾸거나 뺀다. | 의도가 흐리면 `interview-me` 먼저. 큰 변경이면 `goldfish-review` |
+| `interview-me` | 한 번에 하나씩 물어서 사용자가 정말 원하는 것을 찾는다. | `product-planning`과 `feature-plan`이 부름 |
+| `product-marketing` | 누구에게 무엇이라고 말할 제품인지, 어떤 말투를 쓸지 문서로 정한다. | `onboarding`, `brand-design`, `ux-writing`이 읽음 |
+| `onboarding` | 처음 쓰는 사람이 막히지 않고 계속 쓰게 할 방법을 정한다. | 화면 몫은 `screen-design`으로 |
+
+### UX
+
+```mermaid
+%%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"nodeSpacing": 22, "rankSpacing": 60, "padding": 10}}}%%
+flowchart LR
+  sd["<b>screen-design</b>"] --> ia["information-architecture"] -- "고른 안" --> out["목업·설계서·그림을<br/>개발로 넘김"]
+  sd --> uw["ux-writing"] -- "문구" --> out
+  sd --> ag["asset-gen"] -- "그림" --> out
+  sd --> vd["visual-design"] -- "모양" --> out
+  sd --> bd["brand-design"] -- "색은 재료로" --> vd
+  vd <-- "규칙과 어긋난 값" --> ds["ux-deslop"]
+```
+
+| 이름 | 설명 | 이어지는 것 |
+|---|---|---|
+| **`screen-design`** | 기능을 화면으로 옮길 때 흐름, 배치, 문구, 모양, 검수를 어떤 순서로 할지 알려 준다. | 아래 여섯 스킬과 `onboarding`, `qa-round`를 부름 |
+| `information-architecture` | 메뉴와 설정이 제자리에 있는지 화면 전체를 놓고 점검한다. | 고른 안을 `screen-design`이 화면에 옮김. 넓으면 `design-reviewer`에 나눔 |
+| `ux-writing` | 버튼, 안내문, 오류 같은 화면 글을 쓰거나 고친다. | `copy-reviewer`가 읽음. 말투가 없으면 `product-marketing` 먼저 |
+| `visual-design` | 무엇이 먼저 보일지 정하고 색, 글자 크기, 간격의 규칙을 만든다. | 규칙에 안 맞는 값은 `ux-deslop`으로. 시안은 `design-reviewer`가 봄 |
+| `brand-design` | 로고, 브랜드 색, 앱 아이콘을 정한다. | 색을 `visual-design`에 재료로 넘김 |
+| `asset-gen` | 앱에 넣을 캐릭터, 사물, 배경 그림을 AI로 만들고 자른다. | 판정은 `design-reviewer`가 이 스킬을 읽고 함 |
+| `ux-deslop` | 화면마다 제각각인 값과 AI가 만든 티를 찾아 고르게 맞춘다. | 새 규칙이 필요하면 `visual-design`, 뜻이 모호한 글은 `ux-writing`으로 |
+
+### 개발
+
+| 이름 | 설명 | 이어지는 것 |
+|---|---|---|
+| **`implementation`** | 구현, 버그 고치기, 리뷰, 배포를 어떤 순서로 할지 알려 준다. | `source-driven`, `arch-sync`, `qa-round`를 부름. 보안은 `security-reviewer`에 |
+| `source-driven` | 기억에 기대지 않고, 쓰는 버전의 공식 문서를 찾아 그대로 구현한다. | `implementation`이 부름 |
+| `arch-sync` | 개발 환경과 시스템 구조 문서를 지금 코드에 맞춘다. | 큰 그림은 `archify`로 |
+| `archify` | 구조도, 흐름도, DB 관계도를 브라우저에서 열리는 그림으로 만든다(외부 스킬). | `arch-sync`가 부름 |
+
+### 검토
+
+| 이름 | 설명 | 이어지는 것 |
+|---|---|---|
+| `goldfish-review` | 앞뒤 사정을 모르는 검토자 여럿에게 기획·설계 문서를 읽혀 허점을 찾는다. | `design-reviewer`를 관점마다 하나씩 띄움 |
+| `qa-round` | 화면을 사용자처럼 써 본 다음, 기획대로 되는지 대조해 이슈로 올린다. | `screen-design`의 화면별 검수에서 써 보기를 맡음 |
+
+### 운영
+
+| 이름 | 설명 | 이어지는 것 |
+|---|---|---|
+| `team-roles` | 저장소의 영역마다 어느 스킬을 먼저 읽고 무엇을 지킬지 적은 명단을 만든다. | 명단이 `product-planning`, `screen-design`, `implementation`을 가리킴 |
+| `task-triage` | 작업 기록에 흩어진 남은 일을 모아, 맡을 영역별로 새 세션을 제안한다. | `work-map`의 목록을 읽음 |
+| `work-map` | 기능 번호, 문서, 남은 일이 서로 어떻게 이어지는지 지도로 만든다. | 문서 요약은 `repo-explorer`, 일감 자리 판단은 `design-reviewer`에 |
+
+## 에이전트
 
 모델은 파일에 적지 않는다. 부를 때 무엇을 줄지는 `CLAUDE.md` "모델·강도 고르기"에 있다.
 
-## 스킬
-
-**굵은 것**은 그 분야 일을 할 때 먼저 읽을 스킬이다. 상황마다 어떤 스킬을 어떤 순서로 쓰는지 거기 있다.
-
-| 분야 | 이름 | 무엇 |
+| 이름 | 설명 | 부르는 때 · 읽는 스킬 |
 |---|---|---|
-| 기획 | **`product-planning`** | 현황·조사·우선순위·명세의 순서 |
-| | `feature-plan` | 기능 한 건을 기획 문서에 넣기·바꾸기·빼기 |
-| | `interview-me` | 하나씩 물어 진짜 의도 찾기 |
-| | `product-marketing` | 대상·포지셔닝·말투 문서 |
-| | `onboarding` | 처음 쓰는 사람이 자리 잡게 하기 |
-| UX | **`screen-design`** | 흐름·배치·화면별 검수의 순서 |
-| | `information-architecture` | 메뉴와 조작이 있을 자리 |
-| | `ux-writing` | 화면 문구 쓰기·검토 |
-| | `visual-design` | 색·글자·강약 정하기 |
-| | `brand-design` | 로고·브랜드 색·앱 아이콘 |
-| | `asset-gen` | 캐릭터·사물·배경 그림 만들기 |
-| | `ux-deslop` | 제각각인 값과 AI 티 고치기 |
-| 개발 | **`implementation`** | 구현·버그·리뷰·배포의 순서 |
-| | `source-driven` | 공식 문서를 근거로 구현 |
-| | `arch-sync` | 구성 문서를 코드에 맞추기 |
-| | `archify` | 구조도·흐름도 그리기(출처: tt-a1i/archify) |
-| 검토 | `goldfish-review` | 맥락 없는 눈 넷으로 문서 허점 찾기 |
-| | `qa-round` | 화면을 써 보고 명세와 대조하기 |
-| 운영 | `team-roles` | 저장소에 일 맡기기 명단 만들기 |
-| | `task-triage` | 흩어진 일감을 모아 나누기 |
-| | `work-map` | 번호·문서·일감의 관계 지도 |
+| `web-researcher` | 웹에서 사실을 모아 출처와 함께 돌려준다. | 다른 제품의 관례, 라이브러리, 공식 문서를 알아볼 때 |
+| `repo-explorer` | 저장소를 넓게 읽고 결론과 근거 위치만 돌려준다. | 어디서 쓰는지 찾거나 문서끼리 대조할 때 |
+| `design-reviewer` | 기획, 설계, 화면 시안, 그림을 새 눈으로 보고 허점과 가장 작은 고침을 돌려준다. | 큰 결정 전, 대안을 비교할 때, 그림을 판정할 때 · 그림이면 `asset-gen` |
+| `copy-reviewer` | 화면 하나의 글을 처음 보는 사람처럼 읽고 고칠 문구를 돌려준다. | 문구를 검토할 때, 화면마다 하나 · `ux-writing` |
+| `security-reviewer` | 인증, 비밀 값, 입력 처리를 보고 실제로 뚫리는 길을 돌려준다. | 그런 코드를 건드린 커밋 뒤 |
 
 ## 규칙
 
@@ -55,19 +106,6 @@
 | `CLAUDE.md` | 늘 | 작업 습관, 결정 등급, 일 맡기기와 모델 고르기 |
 | `rules/handoff.md` | `HANDOFF.md`를 다룰 때 | 인계 메모 꼴 |
 | `rules/adr.md` | `adr/` 폴더를 다룰 때 | 큰 결정 기록 꼴 |
-
-## 세션과 에이전트의 관계
-
-```mermaid
-flowchart LR
-  user(["사용자"]) --> session["세션<br/>스킬로 만들고 고침"]
-  session -- "알아봐" --> find["web-researcher<br/>repo-explorer"]
-  session -- "새 눈으로 봐" --> review["design-reviewer<br/>copy-reviewer<br/>security-reviewer"]
-```
-
-- 하위 세션 브리프 첫 줄: `스킬: <먼저 읽을 스킬> · 영역: <분야> · 띄우는 법: 세션`
-- 에이전트가 읽는 스킬: `copy-reviewer`는 `ux-writing`, 그림을 판정할 때의 `design-reviewer`는 `asset-gen`
-- 만든 쪽은 자기 것을 통과시키지 않는다. 완성된 화면은 `screen-design`의 화면별 검수로 보고, 마지막 승인은 사용자다
 
 ## 설치
 
@@ -92,9 +130,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ## 저장소 판과 이름이 같을 때
 
-저장소 `.claude/agents/`·`.claude/skills/`에 같은 이름이 있으면 **그 저장소에서는 저장소 판이 이긴다**. 공통과 정말 다를 때만 저장소에 같은 이름으로 둔다.
+- **에이전트는 저장소 판이 이긴다**(`.claude/agents/`). 공통과 정말 다를 때만 같은 이름으로 둔다
+- **스킬은 개인 판(`~/.claude/skills/`)이 이긴다.** 저장소에 같은 이름으로 둔 스킬은 불리지 않으니, 저장소 값은 프로필 파일에 적고 절차까지 다르면 다른 이름을 쓴다
 
-`task-triage`는 2026-12-15에 squad-room의 `relay`를 옮긴 것이다 — 작업 기록 꼴은 저장소 `CLAUDE.md`·`worklog/README.md`에서 읽는다. 옛 `relay`·`route-handoffs`가 남은 저장소는 지운다. `arch-sync`는 2026-12-14에 "절차 + 구성 문서 프로필"로 들어왔다 — 옛 저장소 판이 남은 곳은 프로필을 만든 뒤 지운다. `feature-plan`은 2026-12-09에 "절차 + 기획 프로필"로 킷에 들어왔다(스크립트까지 붙은 저장소 판은 같은 이름으로 그 저장소에 남겨 둬도 됨).
+근거: [공식 문서](https://code.claude.com/docs/en/features-overview)(2026-12-17 확인). 저장소에 남은 옛 `relay`·`route-handoffs`(지금의 `task-triage`)나 킷과 이름이 같은 스킬은, 그 저장소에만 있는 내용을 옮겨 둔 뒤 지운다.
 
 ## 출처·라이선스
 
