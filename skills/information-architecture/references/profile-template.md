@@ -1,11 +1,11 @@
 # IA 프로필 템플릿
 
-저장소 `.claude/ia-profile.md`로 복사해 채운다(프로젝트 지침이 다른 곳을 가리키면 그곳). `ia` 스킬이 읽는다 — 스킬 본문은 이 파일만 보고 저장소를 안다. 다른 프로필(`ux-profile`·`qa-profile`)에 이미 있는 칸은 옮겨 적지 말고 링크한다. 모르는 칸은 `?`, 해당 없는 칸은 지운다.
+저장소 `.claude/ia-profile.md`로 복사해 채운다(프로젝트 지침이 다른 곳을 가리키면 그곳). `information-architecture` 스킬이 읽는다 — 스킬 본문은 이 파일만 보고 저장소를 안다. 다른 프로필(`ux-profile`·`qa-profile`)에 이미 있는 칸은 옮겨 적지 말고 링크한다. 모르는 칸은 `?`, 해당 없는 칸은 지운다.
 
 ```markdown
 # IA 프로필 — <프로젝트 이름>
 
-`ia`(claude-kit)가 읽는 이 저장소의 값.
+`information-architecture`(claude-kit)가 읽는 이 저장소의 값.
 
 ## 화면 종류
 - 플랫폼: <웹 / iOS·Android 앱 / 웹앱(PWA·데스크톱 감싼 것)> — 여럿이면 다 적는다

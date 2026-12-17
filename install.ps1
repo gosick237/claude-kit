@@ -3,7 +3,8 @@
 # - 바뀌는 파일은 먼저 ~/.claude/backups/claude-kit-<시각>/ 에 백업한다
 # - ~/.claude/CLAUDE.md 는 <!-- claude-kit:start --> ~ <!-- claude-kit:end --> 사이만 바꾼다(그 밖의 내용은 그대로)
 # - 외부 스킬 archify 는 고정한 판을 GitHub 에서 받아 해시를 확인하고 설치한다(이미 그 판이면 안 받음)
-# - 킷에서 지운 항목은 ~/.claude 에서 지우지 않는다(목록만 알려 줌)
+# - 킷에서 없애거나 이름을 바꾼 파일은 ~/.claude 에서 백업 폴더로 옮긴다. 킷이 설치한 그대로일 때만
+#   (git 이력에 같은 내용이 있음) 옮기고, 직접 고쳤거나 따로 넣은 것은 두고 이름만 알려 준다
 param([switch]$DryRun)
 
 $ErrorActionPreference = 'Stop'
@@ -60,6 +61,35 @@ $rulesRoot = Join-Path $kit 'rules'
 if (Test-Path $rulesRoot) {
     Get-ChildItem $rulesRoot -Filter *.md | ForEach-Object {
         Sync-File $_.FullName (Join-Path $home2 "rules\$($_.Name)")
+    }
+}
+
+# 2-3. 킷에 있었다가 없어진 파일을 백업 폴더로 옮긴다
+$retired = @(); $kept = @()
+$history = @()
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    $history = @(git -C $kit log --no-renames --diff-filter=A --name-only --format= -- agents skills rules licenses | Where-Object { $_ } | Sort-Object -Unique)
+}
+if (-not $history -or (git -C $kit rev-parse --is-shallow-repository) -ne 'false') {
+    Write-Warning 'git 이력을 다 읽지 못해 없어진 옛 항목을 다 치우지 못할 수 있음(git clone 전체 이력에서 실행)'
+}
+foreach ($rel in $history) {
+    if (Test-Path -LiteralPath (Join-Path $kit $rel)) { continue }
+    $old = Join-Path $home2 $rel.Replace('/', '\')
+    if (-not (Test-Path -LiteralPath $old -PathType Leaf)) { continue }
+    # --path: 줄 끝(CRLF)만 다른 설치본도 같은 것으로 본다
+    git -C $kit cat-file -e (git -C $kit hash-object --path=$rel $old)
+    if ($LASTEXITCODE -ne 0) { $kept += $old; continue }
+    $retired += $old
+    if ($DryRun) { continue }
+    $dst = Join-Path $backup $rel.Replace('/', '\')
+    New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+    Move-Item -LiteralPath $old $dst
+    # 비게 된 폴더만 위로 올라가며 지운다
+    $dir = Split-Path $old
+    while ($dir -ne $home2 -and -not (Get-ChildItem -LiteralPath $dir -Force)) {
+        Remove-Item -LiteralPath $dir
+        $dir = Split-Path $dir
     }
 }
 
@@ -120,13 +150,21 @@ if ($installed -ne $archifySha256) {
 
 # 4. 보고
 $mode = if ($DryRun) { '[미리보기] ' } else { '' }
-if ($changed.Count -eq 0) { Write-Output "${mode}바뀐 것 없음" }
+if ($changed.Count + $retired.Count -eq 0) { Write-Output "${mode}바뀐 것 없음" }
 else {
     Write-Output "${mode}바뀐 파일 $($changed.Count)개:"
     $changed | ForEach-Object { Write-Output "  $_" }
+    if ($retired) {
+        Write-Output "${mode}킷에서 없어져 백업으로 옮기는 옛 파일 $($retired.Count)개:"
+        $retired | ForEach-Object { Write-Output "  $_" }
+    }
     if (-not $DryRun) { Write-Output "백업: $backup" }
+}
+if ($kept) {
+    Write-Output "킷에서 없어진 이름이지만 내용이 킷 것과 달라 그대로 둠(직접 확인):"
+    $kept | ForEach-Object { Write-Output "  $_" }
 }
 $kitSkills = Get-ChildItem $skillRoot -Directory | ForEach-Object Name
 $extra = Get-ChildItem (Join-Path $home2 'skills') -Directory -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -notin $kitSkills -and $_.Name -notin 'synced', 'archify' } | ForEach-Object Name
+    Where-Object { $_.Name -notin $kitSkills -and $_.Name -notin 'synced', 'archify' -and "$($_.FullName)\SKILL.md" -notin $retired } | ForEach-Object Name
 if ($extra) { Write-Output "킷에 없는 사용자 스킬(손대지 않음): $($extra -join ', ')" }

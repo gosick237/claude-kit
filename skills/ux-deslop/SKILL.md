@@ -35,7 +35,7 @@ description: 웹·모바일 앱 화면(프레임워크 상관없음, 앱은 안�
 iOS는 재는 법을 아직 확인하지 못했다([measure-android](references/measure-android.md) "iOS").
 
 - 프로필의 시험 환경으로 화면을 연다. **실제 데이터**(사본)로 — 빈 화면은 티를 숨긴다. 운영 데이터·서버는 건드리지 않는다
-- 위 표의 "바꿔 볼 것", 주요 화면 2~3개. 화면별 검수(`ux`의 `references/screen-review.md`)가 부르면 그 회차의 화면만
+- 위 표의 "바꿔 볼 것", 주요 화면 2~3개. 화면별 검수(`screen-design`의 `references/screen-review.md`)가 부르면 그 회차의 화면만
 - 재는 것: 글자 크기·굵기·줄 높이 분포, 간격·둥글기 분포, UI 이모지(사용자·데이터가 쓴 글은 뺌), 같은 뜻 기호 변형, 언어·줄바꿈, 넘침. 앱은 터치 크기도
 - 웹은 코드도 grep: 0.5px 값, 격자 밖 값, 굵기 종류, `transition: all`, 무한 애니메이션
 
