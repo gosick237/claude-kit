@@ -64,6 +64,9 @@ if (Test-Path $rulesRoot) {
     }
 }
 
+# 2-2-1. guide.md -> ~/.claude/claude-kit/guide.md (CLAUDE.md 가 "이때 읽는다"고 가리키는 문서)
+Sync-File (Join-Path $kit 'guide.md') (Join-Path $home2 'claude-kit\guide.md')
+
 # 2-3. 킷에 있었다가 없어진 파일을 백업 폴더로 옮긴다
 $retired = @(); $kept = @()
 $history = @()

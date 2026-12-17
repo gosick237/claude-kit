@@ -9,7 +9,7 @@ description: 개발 구성 문서(개발환경·인프라 구성도·시스템 �
 
 ## 0. 시작할 때
 
-프로필을 읽는다: 저장소 `.claude/profiles/dev.md`의 "구성 문서" 절 → 없으면 옛 자리 `.claude/arch-profile.md`. 둘 다 없으면 `project-setup`의 [개발 기본형](../project-setup/profiles/dev.md) "구성 문서" 절을 저장소를 읽어 채워 보여 주고 빈칸만 묻는다.
+프로필을 읽는다: 저장소 `.claude/profiles/dev.md`의 "구성 문서" 절 → 없으면 옛 자리 `.claude/arch-profile.md`. 둘 다 없으면 `project-profile`의 [개발 기본형](../project-profile/profiles/dev.md) "구성 문서" 절을 저장소를 읽어 채워 보여 주고 빈칸만 묻는다.
 
 프로필의 경로가 실제로 있는지 먼저 본다. 없는 경로가 있으면 폴더가 옮겨진 것이다 — `git log --follow`·`git ls-files`로 새 자리를 찾아 **프로필부터** 고치고 이어 간다. 없는 경로를 그냥 넘기면 "바뀐 것 없음"으로 잘못 끝난다.
 
