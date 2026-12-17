@@ -79,22 +79,10 @@
 
 ### 용어
 
-| 말 | 쉬운 뜻과 차이 |
-|---|---|
-| UX · UI | 하려는 일을 해내는 과정 전체 · 그때 보고 누르는 화면. "UI 바꿔 줘"라고 해도 막히는 까닭이 흐름이면 UX 일이다 |
-| 와이어프레임 · 목업 · 프로토타입 | 자리만 그린 뼈대 · 모양까지 입힌 그림 · 눌러 볼 수 있는 것. 경계는 뚜렷하지 않다. 킷의 목업은 눌러 보는 것까지다 |
-| 정보 구조(IA) · 사이트맵 · 흐름도 | 무엇이 어디 속하나 · 어떤 화면이 있나(정보 구조의 한 표현) · 할 일을 끝내려면 어디를 거치나 |
-| 화면설계서 · 목업 | 동작과 조건을 적은 글 · 보이는 모양. 하나만 있으면 개발이 나머지를 짐작한다 |
-| 디자인 시스템 · 스타일 가이드 · 토큰 | 값·부품·쓰는 규칙 전부 · 보이는 규칙 모음 · 이름 붙인 값 하나하나. 작은 제품은 토큰과 부품 몇 개로 시작한다 |
-| 다이얼로그 · 바텀시트 · 스낵바(토스트) | 답할 때까지 막는 창 · 아래에서 올라오는 보조 판 · 잠깐 떴다 사라지는 알림. 꼭 답해야 할 때만 막는다. 사라지는 알림에 중요한 것을 싣지 않는다 |
-| 대비 · 위계 | 글자와 바탕의 밝기 차이(기준: 글자 4.5:1, 큰 글자와 아이콘 3:1) · 눈이 가는 순서(숫자 없음) |
-| 안쪽 여백 · 바깥 간격(padding · margin) | 테두리 안 · 테두리 밖. "답답해"는 보통 둘 중 하나다 |
-| 보이스 · 톤 | 늘 같은 말투의 성격 · 상황에 따라 달라지는 말투(오류에서는 차분하게) |
-| 심볼 · 로고 · 앱 아이콘 | 그림 표시 · 이름까지 합친 것 · 앱 아이콘 칸에 맞춘 것. 로고를 그대로 줄이면 아이콘이 안 된다 |
-| 사용성 시험 · QA | 쓰기 쉬운가 · 정한 대로 움직이나. 하나가 통과해도 다른 하나는 모른다 |
+[UX/UI 용어집](../glossaries/ux.md)에 있다. "답답해", "창이 자꾸 막아", "누르는 건지 글인지 모르겠어"처럼 이름 없이 말하거나, 사용자가 낱말의 뜻을 물을 때 편다. 걸리는 줄 하나만 쉬운 뜻과 함께 꺼낸다. 화면이 바뀌고 눌리는 순간의 말이면 [움직임 용어집](../glossaries/motion.md)이다.
 
 ## 출처
 
 - 직군 조사(2026-11-19): NN/g [UX Disciplines Glossary](https://www.nngroup.com/articles/ux-disciplines-glossary/), [Should Designers and Developers Do Usability?](https://www.nngroup.com/articles/designers-developers-doing-usability/), W3C [ARRM Roles](https://www.w3.org/WAI/planning/arrm/roles), [토스 UX Writing 인터뷰](https://toss.im/tossfeed/article/uxwriter-interview)
-- 용어와 기준(2026-12-17): NN/g [정보 구조와 사이트맵](https://www.nngroup.com/articles/information-architecture-sitemaps/), [모달](https://www.nngroup.com/articles/modal-nonmodal-dialog/), [프로토타입](https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/), WCAG 2.2 [글자 대비](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)·[글자 아닌 것의 대비](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Lighthouse 접근성 점수](https://developer.chrome.com/docs/lighthouse/accessibility/scoring), [W3C 커뮤니티 그룹 토큰 형식](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/), MDN [상자 모형](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model). UX·UI, 스낵바·바텀시트, 디자인 시스템·스타일 가이드, 심볼·로고의 구분은 통념
+- 도구(2026-12-17): [Lighthouse 접근성 점수](https://developer.chrome.com/docs/lighthouse/accessibility/scoring), [W3C 커뮤니티 그룹 토큰 형식](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/)
 - 관례·아이콘 규격·시각 근거의 자세한 출처는 각 스킬의 `references/`. ◆는 두 저장소의 작업 기록(2026-11~12)

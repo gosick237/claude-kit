@@ -63,23 +63,10 @@
 
 ### 용어
 
-| 말 | 쉬운 뜻과 차이 |
-|---|---|
-| 무드보드 · 아트 바이블 · 캐릭터 시트 | 느낌을 모은 참고 그림 · 모든 그림이 따를 규칙 · 한 인물의 규격. 무드보드만으로는 맞고 틀림을 못 가린다 |
-| 콘셉트 아트 · 에셋 | 방향을 보려고 그린 그림 · 앱에 그대로 넣는 파일. 콘셉트 아트를 잘라 넣으면 크기와 빛이 안 맞는다 |
-| 턴어라운드 | 같은 인물의 정면·옆·뒤 |
-| 등신(2등신, 3등신) | 키가 머리 몇 개 높이인가. 포즈가 늘 때 가장 먼저 흔들린다 |
-| 시점: 옆 · 위 · 비스듬히 | 사이드뷰(옆에서) · 탑다운(바로 위) · 쿼터뷰나 아이소메트릭(비스듬히 위에서). 하나로 정하고 시작한다. 섞으면 물건이 떠 보인다 |
-| 그레이박스(블록아웃) | 단색 도형만으로 자리와 크기를 먼저 보는 것 |
-| 스프라이트 · 시트 · 아틀라스 | 그림 하나 · 여러 포즈를 한 장에 그린 것 · 따로 있는 그림을 도구가 한 장으로 묶은 것 |
-| 타일셋 · 타일맵 | 네모 조각 모음 · 그 조각을 깔아 만든 땅 |
-| 레이어 · 시차 | 앞뒤로 겹치는 층 · 멀리 있는 층을 천천히 움직여 깊어 보이게 하는 것. 화면이 안 움직이면 시차는 필요 없다 |
-| 기준점(피벗) | 그림을 놓고 돌릴 때의 중심. 서 있는 것은 발밑 가운데로 두면 바닥이 맞는다 |
-| 벡터 · 래스터 | 크기를 바꿔도 안 깨지는 도형 · 점으로 된 그림. 래스터는 나올 크기의 두세 배로 만들어 둔다 |
-| 프레임 애니메이션 · 컷아웃 | 포즈를 한 장씩 넘김 · 팔다리를 나눠 돌림. 컷아웃은 얼굴이 안 흔들리지만 부위를 나눠 그려야 한다 |
+[아트 용어집](../glossaries/art.md)에 있다. "둥둥 떠 있어", "얼굴이 자꾸 달라져", "키우니까 흐려져"처럼 이름 없이 말하거나, 사용자가 낱말의 뜻을 물을 때 편다. 걸리는 줄 하나만 쉬운 뜻과 함께 꺼낸다.
 
 ## 출처
 
 - 게임 직군 정리(2026-12-10)와 그림 제작 조사(2026-11-20): [안드로이드 벡터 그림 안내](https://developer.android.com/studio/write/vector-asset-studio), 저작권은 미국 저작권청과 한국 안내서 기준(법률 자문 아님)
-- 용어와 장면 값(2026-12-17): Unity [아틀라스](https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/atlas/sprite-atlas-reference)·[그리는 순서](https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sort-sprites/2d-renderer-sorting), Godot [타일셋](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html)·[시차](https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html), [Tiled](https://doc.mapeditor.org/en/stable/manual/introduction/). 무드보드·콘셉트 아트·등신·컷아웃의 뜻과 빛 방향 관례는 공식 정의를 못 찾아 통념으로 적음
+- 장면 값과 도구(2026-12-17): Unity [그리는 순서](https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sort-sprites/2d-renderer-sorting), [Tiled](https://doc.mapeditor.org/en/stable/manual/introduction/). 빛 방향을 하나로 맞추는 것은 공식 문서에서 못 찾은 관례
 - 실무 도구 이름은 널리 쓰이는 것을 적었고 가격은 확인하지 않음. ◆는 두 저장소의 작업 기록(2026-11~12)
