@@ -2,8 +2,6 @@
 name: security-reviewer
 description: 인증(OAuth·딥링크)·외부 API·토큰과 키·입력 파싱·노출된 컴포넌트·로그를 건드린 커밋 뒤에 쓴다 — 서버 함수(Edge Function 등)와 모바일·클라이언트 앱을 보고, 악용 경로가 달린 보안 지적을 돌려준다. 고치지 않는다. "보안 리뷰", "보안 점검". 쓰지 않을 때는 일반 코드 품질(내장 /code-review나 언어별 리뷰어).
 tools: Read, Grep, Glob, Bash
-model: sonnet
-effort: high
 ---
 
 <!-- 출처: affaan-m/ECC agents/security-reviewer.md @4adeee6 (MIT, 라이선스 본문은 킷의 licenses/LICENSE-ECC). 웹·npm 중심(npm audit, Express, XSS)을 빼고 "서버 함수 + 모바일 앱" 구조의 위협 모델 틀로 다시 씀 -->

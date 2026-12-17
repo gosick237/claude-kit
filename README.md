@@ -2,24 +2,24 @@
 
 어느 저장소에서나 쓰는 개인 Claude Code 킷. `install.ps1`로 `~/.claude/`에 설치한다.
 
-- **에이전트**: 떼어 맡기면 정해진 꼴의 결과를 들고 오는 좁은 일. 따로 된 맥락에서 돌고 끝난다
-- **스킬**: 일하는 방법과 전문 지식. 세션도 에이전트도 읽는다
+- **에이전트**: 찾거나 검토해서 보고만 한다. 맥락 없이 따로 돌고 끝나는, 되풀이되는 일
+- **스킬**: 일하는 방법과 전문 지식. 만들고 고치는 것은 세션이 스킬로 한다
 - **규칙**: 늘 지킬 것
 
-만드는 일(기획·화면·시각·브랜드·구현)은 세션이 스킬을 읽고 직접 한다. 새로 만들거나 고칠 땐 [작성 가이드](docs/authoring.md)를 먼저 본다.
+새로 만들거나 고칠 땐 [작성 가이드](docs/authoring.md)를 먼저 본다.
 
 ## 에이전트
 
-| 이름 | 들고 오는 결과 | 모델 |
-|---|---|---|
-| `web-researcher` | 출처가 달린 조사 | Sonnet · 높음 |
-| `repo-explorer` | 저장소를 훑고 대조한 결론 | Sonnet · 높음 |
-| `design-reviewer` | 기획·설계·화면 시안의 허점, 대안 비교 | Opus · 보통 |
-| `copy-reviewer` | 화면 하나의 문구 지적 | Sonnet · 높음 |
-| `asset-reviewer` | 그림 판정(통과·고침·막힘) | Opus · 보통 |
-| `security-reviewer` | 보안 지적 | Sonnet · 높음 |
-| `batch-editor` | 정해진 변경을 여러 파일에 적용한 것 | Sonnet · 높음 |
-| `asset-maker` | 뽑고 자른 그림과 판 | Sonnet · 높음 |
+| 이름 | 들고 오는 결과 |
+|---|---|
+| `web-researcher` | 출처가 달린 조사 |
+| `repo-explorer` | 저장소를 훑고 대조한 결론 |
+| `design-reviewer` | 기획·설계·화면 시안의 허점, 대안 비교 |
+| `copy-reviewer` | 화면 하나의 문구 지적 |
+| `asset-reviewer` | 그림 판정(통과·고침·막힘) |
+| `security-reviewer` | 보안 지적 |
+
+모델은 파일에 적지 않는다. 부를 때 무엇을 줄지는 `CLAUDE.md` "모델·강도 고르기"에 있다.
 
 ## 스킬
 
@@ -61,14 +61,13 @@
 
 ```mermaid
 flowchart LR
-  user(["사용자"]) --> session["세션<br/>스킬을 읽고 직접 만듦"]
+  user(["사용자"]) --> session["세션<br/>스킬로 만들고 고침"]
   session -- "알아봐" --> find["web-researcher<br/>repo-explorer"]
-  session -- "해 와" --> make["batch-editor<br/>asset-maker"]
   session -- "새 눈으로 봐" --> review["design-reviewer<br/>copy-reviewer<br/>asset-reviewer<br/>security-reviewer"]
 ```
 
 - 하위 세션 브리프 첫 줄: `스킬: <먼저 읽을 스킬> · 영역: <분야> · 띄우는 법: 세션`
-- 에이전트가 읽는 스킬: `copy-reviewer`는 `ux-writing`, `asset-maker`는 `asset-gen`. `asset-reviewer`는 저장소의 그림 기준 문서를 본다
+- 에이전트가 읽는 스킬: `copy-reviewer`는 `ux-writing`. `asset-reviewer`는 저장소의 그림 기준 문서를 본다
 - 만든 쪽은 자기 것을 통과시키지 않는다. 완성된 화면은 `screen-design`의 화면별 검수로 보고, 마지막 승인은 사용자다
 
 ## 설치

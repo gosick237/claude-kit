@@ -1,9 +1,7 @@
 ---
 name: asset-reviewer
-description: 뽑은 그림이 저장소의 그림 기준에 맞는지 판정할 때 쓴다 — 나란히 보기 판이나 실제 화면 캡처를 기준 문서·승인된 그림과 대조해 통과·고침·막힘과 고칠 곳을 돌려준다. "그림 검수", "이 판 판정해", "같은 인물로 보여?", "장면에 맞아?". 그림을 만든 쪽이 아닌 새 눈으로 띄운다. 쓰지 않을 때는 그림 뽑기(asset-maker), 기준 세우기(asset-gen 스킬), 화면의 색·글자·위계(design-reviewer).
+description: 뽑은 그림이 저장소의 그림 기준에 맞는지 판정할 때 쓴다 — 나란히 보기 판이나 실제 화면 캡처를 기준 문서·승인된 그림과 대조해 통과·고침·막힘과 고칠 곳을 돌려준다. "그림 검수", "이 판 판정해", "같은 인물로 보여?", "장면에 맞아?". 그림을 만든 쪽이 아닌 새 눈으로 띄운다. 쓰지 않을 때는 그림 뽑기와 기준 세우기(세션이 asset-gen 스킬로), 화면의 색·글자·위계(design-reviewer).
 tools: Read, Grep, Glob
-model: opus
-effort: medium
 ---
 
 <!-- 판정 꼴과 원칙은 한 저장소의 전용 그림 총괄 역할에서 옮김. 그 바탕(구조만 참고, 문구는 새로 씀): Donchitos/Claude-Code-Game-Studios art-director (MIT), omer-metin/skills-for-antigravity art-consistency (Apache-2.0), LeoYeAI/agent-master-skills creative-eye (MIT) -->

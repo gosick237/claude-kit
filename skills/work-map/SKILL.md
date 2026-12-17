@@ -29,7 +29,7 @@ description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구�
 | 넘김·일감 판정 | Haiku(`repo-explorer`) | task-triage·사용자가 부를 때, 한 번에 `judge --limit`(기본 40) | 이미 판정한 것(판정 파일에 남음) |
 
 - 모두 Agent 도구 서브에이전트라 **구독 한도**에서 나간다(`ANTHROPIC_API_KEY`로 로그인한 세션이면 종량 과금). 시작 전에 "무엇 N개, 에이전트 M개(모델)"를 한 줄 알린다
-- **Haiku로 띄우는 법**: `repo-explorer`에 `model: haiku`, `effort: low`를 인자로 준다(안 주면 파일 값인 Sonnet으로 돈다). 브리프 첫 줄은 "먼저 `~/.claude/skills/work-map/references/read-brief.md`를 읽고 <문서 요약|일감 판정> 절대로 한다"
+- **Haiku로 띄우는 법**: `repo-explorer`에 `model: haiku`, `effort: low`를 인자로 준다(안 주면 부른 세션의 비싼 모델로 돈다). 브리프 첫 줄은 "먼저 `~/.claude/skills/work-map/references/read-brief.md`를 읽고 <문서 요약|일감 판정> 절대로 한다"
 - 매일 돌리지 않는다. 훅은 토큰 0이고, LLM 일은 위 "언제"에 걸릴 때만
 
 ## 0. 설정 (처음 한 번)
@@ -67,7 +67,7 @@ description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구�
 ## 4. 판정 (확인 필요·그 전 미확인)
 1. `node map judge [--limit 40]` → 아직 판정 안 한 일감(JSON: `{key, at, text, by}`)
 2. Haiku `repo-explorer`에 준다. 받는 꼴 `{key, state, why}` — `state`는 처리됨 · 일부 · 안 됨 · 모름(지도에선 닫힘 · 확인 필요 · 열림 · 열림)
-3. `node map verdict`의 표준 입력으로 저장(메인 checkout의 `.claude/work-map/verdicts.json`). 다음 `scan`부터 반영되고 다시 묻지 않는다. 판정이 의심스러우면(근거가 `모름`이거나 사용자가 반박) 그 몇 개만 `model` 없이(Sonnet) 다시 본다
+3. `node map verdict`의 표준 입력으로 저장(메인 checkout의 `.claude/work-map/verdicts.json`). 다음 `scan`부터 반영되고 다시 묻지 않는다. 판정이 의심스러우면(근거가 `모름`이거나 사용자가 반박) 그 몇 개만 `model: sonnet`으로 다시 본다
 - 판정으로 worklog 옛 항목을 고치지 않는다
 
 ## 5. 세션 시작 훅 (한 줄)
