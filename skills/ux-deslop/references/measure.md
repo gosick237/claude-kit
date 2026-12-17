@@ -55,4 +55,31 @@ await DS.preview({
 ## 7. 화면 크기·테마
 
 - 넓음 1440×900, 좁음은 프로젝트의 좁은 창 기준 바로 위(예: 820×1000) — 내장 브라우저 `resize_window`(+ `colorScheme`), 끝나면 원래대로
+- 확대 200%: 창 폭을 **반으로** 줄여 다시 본다(1280 → 640). 브라우저를 200%로 키우면 쓸 수 있는 폭이 반이 되는 것과 같다. `DS.overflow`로 잘림을 재고 캡처를 남긴다
 - 브라우저 창이 화면에 안 보이면 `requestAnimationFrame`이 느려 움직이는 부품 측정이 거짓으로 나올 수 있음 — 그런 값은 "못 본 것"으로
+
+## 8. 대비
+
+아래를 붙여 넣으면 기준에 못 미치는 글을 낮은 것부터 준다. 바탕이 반투명으로 겹쳐도 계산한다. 테마마다 한 번씩.
+
+```js
+(() => {
+  const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })
+  const put = c => { x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3) }
+  const lum = p => p.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0)
+  const out = []
+  for (const el of document.querySelectorAll('body *')) {
+    const t = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join(' ').trim()
+    if (!t || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue
+    const s = getComputedStyle(el), up = []
+    for (let e = el; e; e = e.parentElement) up.unshift(getComputedStyle(e))
+    let bg = put('#fff'); up.forEach(u => { bg = put(u.backgroundColor) })
+    const a = lum(bg), b = lum(put(s.color)), r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05)
+    const px = parseFloat(s.fontSize), need = px >= 24 || (px >= 18.66 && s.fontWeight >= 700) ? 3 : 4.5
+    if (r < need) out.push({ 글: t.slice(0, 30), 대비: +r.toFixed(2), 기준: need, 확인: up.some(u => u.backgroundImage !== 'none') ? '그림 바탕 — 눈으로' : '' })
+  }
+  return out.sort((p, q) => p.대비 - q.대비)
+})()
+```
+
+못 보는 것: 글 뒤에 그림이나 겹쳐 놓은 다른 요소가 있는 곳, 부모의 `opacity`, 입력칸 자리 표시 글, 테두리·아이콘(3:1). 못 쓰게 된 버튼은 기준에서 빠지니 목록에서 뺀다. 기준: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html

@@ -14,12 +14,16 @@
 | | `mapper` | 일감 지도의 값싼 손(문서 한 줄 요약·넘김 판정, work-map이 띄움) | Haiku · 낮음 |
 | 리뷰어 | `security-reviewer` | 인증·비밀 값·입력·권한 점검(보고만) | Sonnet · 높음 |
 | | `ux-writer` | 화면 하나의 문구를 처음 보는 눈으로 읽고 고칠 문구 내기(보고만, 화면마다 하나씩 병렬) | Sonnet · 높음 |
+| 디자이너 | `visual-designer` | 화면의 색 체계·글자·위계·강약: 대표 화면으로 여러 안 → 사용자가 고름 → 규칙 → 퍼뜨리기(방법은 `visual-design`) | Opus · 보통 |
+| | `brand-designer` | 로고·심볼, 브랜드 색, 인상, 앱 아이콘(방법은 `brand-design`) | Opus · 보통 |
 | 스킬 | `/team-roles` | 저장소에 역할 명단(`.claude/rules/roles.md`: 영역 표·띄우는 법·배정) 선언 | — |
 | | `/goldfish-review` | 맥락 없는 리뷰어 4명(critic)이 문서 허점을 찾고 사용자가 하나씩 정함 | — |
 | | `/interview-me` | 한 번에 하나씩 질문해 진짜 의도 뽑기 | — |
 | | `/source-driven` | 저장소 버전에 맞는 공식 문서를 근거로 구현 | — |
 | | `ia` | 정보 구조: 화면 전체의 그릇·범위·이동 구조 점검(범위 지도 → 문제 표 → 안 비교, 저장소별 `.claude/ia-profile.md`) | — |
 | | `/ux-writing` | 화면 문구 쓰기·검토: 처음 보는 눈 먼저 → 종류별 관례(Material·Apple·토스 등 근거 URL) → 저장소 문구 원칙 → 고칠 문구. 사실이 바뀌는 안은 사용자 결정(말투·용어집은 `.claude/ux-profile.md`가 가리키는 문서) | — |
+| | `/visual-design` | 정해진 내용을 어떻게 보이게 할지: 보이는 순서 먼저 → 브랜드 색을 바로 굳히지 않는 관문 → 대표 화면 안 비교 → 쓰임 이름 규칙 → 코드 테마 확인 → 퍼뜨리기. 모양 일의 주인 표도 여기(저장소 값은 `.claude/ux-profile.md`) | — |
+| | `/brand-design` | 인상·하지 않을 것 → 서로 다른 방향 2~3개 → 흑백·작은 크기 검수 → 브랜드 시트·아이콘 규격. 색은 화면에 재료로만 넘김(같은 프로필) | — |
 | | `ux-deslop` | 웹·모바일 앱 화면의 AI 티 재고 고치기: 점검 목록은 공통, 재는 법은 웹(계산된 스타일)과 안드로이드 Compose(코드·기기·픽셀) 따로, iOS는 아직(저장소별 프로필) | — |
 | | `/arch-sync` | 구성 문서(개발환경·인프라·시스템 구조)를 지난 기준 커밋 뒤 바뀐 코드에 맞추기, 큰 그림은 archify로, 문서 ↔ 코드 어긋남 보고(저장소별 `.claude/arch-profile.md`) | — |
 | | `/qa-round` | 테스터 한 회차: 1부 써 보기(명세 안 읽고 과업·휴리스틱·심각도) → 2부 명세 대조, 묶어서 이슈(저장소별 프로필) | — |
@@ -28,7 +32,7 @@
 | | `onboarding`·`product-marketing` | 온보딩·제품 마케팅 맥락 문서 | — |
 | 외부 스킬 | `/archify` | 구조도·흐름·시퀀스·DB 관계도 등을 혼자 열리는 HTML(SVG 내보내기)로. 저장소에는 안 넣고 `install.ps1`이 고정한 판을 받아 설치. Node 18+ 필요, 코드 자동 분석은 Kotlin 안 됨 | — |
 | 영역 플레이북 | `pm` | 기획 영역 입구: 상황별 순서(현황·발견·조사·우선순위·포지셔닝·명세)와 부를 스킬·역할(저장소별 기획 프로필 `.claude/pm-profile.md`) | — |
-| | `ux` | UX 영역 입구: 기획 넘김·불편·QA 이슈·관례 조사·배치 대안·문구·첫 경험·화면별 검수(화면마다 써 보기·문구·시각·그림을 거쳤는지 한 줄, 저장소별 `.claude/ux-profile.md`) | — |
+| | `ux` | UX 영역 입구: 기획 넘김·불편·QA 이슈·관례 조사·배치 대안·문구·시각·첫 경험·화면별 검수(화면마다 써 보기·문구·시각·그림을 거쳤는지 한 줄, 저장소별 `.claude/ux-profile.md`) | — |
 | | `dev` | 개발 영역 입구: 구현·버그·처음 쓰는 API·가능 여부 시험·리뷰·구조 문서·스키마·배포(저장소별 `.claude/dev-profile.md`) | — |
 | | `/feature-plan` | 기능 한 건을 레이어 순서대로 기획 문서에 넣기·바꾸기·빼기(같은 기획 프로필) | — |
 | 사용자 규칙 | `rules/handoff.md` | 인계 메모(HANDOFF) 꼴·작성 규칙 — `paths: HANDOFF.md`, 그 파일을 다룰 때만 읽힘 | — |
@@ -77,5 +81,6 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 | `archify` | tt-a1i/archify | Apache-2.0 (받아서 설치, 고치지 않음 — 라이선스는 설치된 폴더에) |
 | `security-reviewer` | affaan-m/ECC | MIT (`licenses/LICENSE-ECC`) |
 | `work-map` | 직접 작성. 캐시 키·신뢰도 구분 발상만 safishamsi/graphify(코드는 안 가져옴) | — |
+| `visual-design`·`brand-design` | 직접 작성. 읽어 본 공개 스킬(생각만 참고)은 각 `references/basis.md`·`icon-specs.md` 끝에 | — |
 | `arch-sync` | 직접 작성. 문서 ↔ 코드 어긋남 보고 방식만 google/elephant-goldfish-model에서 | — |
 | 그 밖 | 직접 작성 | — |

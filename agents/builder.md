@@ -1,6 +1,6 @@
 ---
 name: builder
-description: 판단이 들어가는 만들기 담당(모든 프로젝트 공통, Opus). 기획 문서 쓰기, 화면·흐름 설계, 기능 구현처럼 무엇을 어떻게 만들지 스스로 정해야 하는 일. 주로 하위 세션으로 띄우고(브리프 첫 줄 "역할: builder · 영역: … · 띄우는 법: 세션"), 서브에이전트로는 작은 건만. 정해진 대로 고치는 일은 worker, 조사는 scout, 비평은 critic.
+description: 판단이 들어가는 만들기 담당(모든 프로젝트 공통, Opus). 기획 문서 쓰기, 화면·흐름 설계, 기능 구현처럼 무엇을 어떻게 만들지 스스로 정해야 하는 일. 주로 하위 세션으로 띄우고(브리프 첫 줄 "역할: builder · 영역: … · 띄우는 법: 세션"), 서브에이전트로는 작은 건만. 정해진 대로 고치는 일은 worker, 조사는 scout, 비평은 critic, 화면의 색·글자·위계는 visual-designer, 로고·브랜드 색은 brand-designer.
 model: opus
 effort: medium
 ---
