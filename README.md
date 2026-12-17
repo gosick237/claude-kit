@@ -14,9 +14,8 @@
 |---|---|
 | `web-researcher` | 출처가 달린 조사 |
 | `repo-explorer` | 저장소를 훑고 대조한 결론 |
-| `design-reviewer` | 기획·설계·화면 시안의 허점, 대안 비교 |
+| `design-reviewer` | 기획·설계·화면 시안의 허점, 대안 비교, 그림 판정 |
 | `copy-reviewer` | 화면 하나의 문구 지적 |
-| `asset-reviewer` | 그림 판정(통과·고침·막힘) |
 | `security-reviewer` | 보안 지적 |
 
 모델은 파일에 적지 않는다. 부를 때 무엇을 줄지는 `CLAUDE.md` "모델·강도 고르기"에 있다.
@@ -63,11 +62,11 @@
 flowchart LR
   user(["사용자"]) --> session["세션<br/>스킬로 만들고 고침"]
   session -- "알아봐" --> find["web-researcher<br/>repo-explorer"]
-  session -- "새 눈으로 봐" --> review["design-reviewer<br/>copy-reviewer<br/>asset-reviewer<br/>security-reviewer"]
+  session -- "새 눈으로 봐" --> review["design-reviewer<br/>copy-reviewer<br/>security-reviewer"]
 ```
 
 - 하위 세션 브리프 첫 줄: `스킬: <먼저 읽을 스킬> · 영역: <분야> · 띄우는 법: 세션`
-- 에이전트가 읽는 스킬: `copy-reviewer`는 `ux-writing`. `asset-reviewer`는 저장소의 그림 기준 문서를 본다
+- 에이전트가 읽는 스킬: `copy-reviewer`는 `ux-writing`, 그림을 판정할 때의 `design-reviewer`는 `asset-gen`
 - 만든 쪽은 자기 것을 통과시키지 않는다. 완성된 화면은 `screen-design`의 화면별 검수로 보고, 마지막 승인은 사용자다
 
 ## 설치
