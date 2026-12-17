@@ -53,8 +53,8 @@ heydamir/unslop `references/tokens.md`·`cjk.md`(CC BY 4.0)의 기본값을 정�
 ## 움직임
 - 곡선 하나 `cubic-bezier(.22, 1, .36, 1)`
 - hover·누름·켜고 끄기 120–180ms, 메뉴·도움말 160–220ms, 들어옴·배치 300–500ms
-- 차례로 나타남 40–60ms 간격, 여섯 개까지. 들어올 때 6–12px 올라옴, 누름 0.97–0.98
-- transform·opacity·color만. 움직임 줄이기면 0
+- 차례로 나타남(stagger) 40–60ms 간격, 여섯 개까지. 들어올 때 6–12px 올라옴, 누름 0.97–0.98
+- transform·opacity·color만. 움직임 줄이기면 자리·크기 변화는 0, 색과 짧은 흐려지기만. 이름과 쓸 곳은 [움직임 용어집](../../project-profile/glossaries/motion.md)
 
 ## 모바일 앱 (안드로이드 Material 3)
 위 간격 단계·글자 단계 수·둥글기 세 단·색·움직임은 앱에도 그대로 쓰고 px를 dp·sp로 읽는다. **웹 화면에만 맞는 값**(사이드바, 페이지 여백, 줄 높이 32–36, 히어로, hover)은 쓰지 않는다. 프로젝트 토큰 → 아래 기본값 순.

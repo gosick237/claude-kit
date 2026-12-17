@@ -84,7 +84,7 @@ node $M color s.raw 478,1881,671,1938     # 2의 "px 칸"을 그대로
 
 | 웹 | Compose에서 볼 것 |
 |---|---|
-| `transition: all`, hover 확대 | hover 없음. 누름 확대·`animateContentSize` 남발, `spring`의 튐 |
+| `transition: all`, hover 확대 | hover 없음. 누름 확대·`animateContentSize` 남발, 정한 기록 없이 튀는 `spring`(`DampingRatio…Bouncy`. 처음 값은 안 튄다) |
 | 그라디언트·발광 | `Brush.*Gradient`, 색을 준 `shadow`·`drawBehind` |
 | 유리 카드 | `blur`·반투명 면 겹침 |
 | 완전 둥근 알약 | `CircleShape`·`RoundedCornerShape(50)`. Material 버튼의 기본 모양은 알약이라 그 자체로는 티가 아니다 |
