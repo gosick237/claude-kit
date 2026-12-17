@@ -35,7 +35,7 @@ description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구�
 ## 0. 설정 (처음 한 번)
 1. `.claude/work-map.json` 초안(꼴은 `references/config.md`): 번호 패턴·정의 파일은 `CLAUDE.md`·기획 문서에서, worklog 꼴은 `CLAUDE.md` 작업 기록 절·`worklog/README.md`에서. 기본값과 다르면 `worklog` 객체로. `.gitignore`에 `.claude/work-map/`
 2. `node map scan` → `open --all`로 넘김 몇 개가 맞게 잡히는지 눈으로 본다. `brief`에 "주의: … 항목이 0개"가 나오면 worklog 꼴이 틀린 것
-3. 일감 원천 정하기: (요약을 돌렸으면 그 일감 칸 후보까지 들어간) `node map candidates`의 JSON을 `design-reviewer` 서브에이전트(Opus)에 준다. 브리프: 후보 목록 + 저장소 `.claude/*-profile.md`가 적은 기록 위치 + "어느 칸이 안 끝난 일을 담나 — 원천이면 `sources` 항목(이름·files·sections/lines/checkbox·latest), 아니면 `notSources`(정규식 `파일#제목`)로 답해. 판단 근거 한 줄씩". 받은 답을 설정에 넣고 `check`로 숨은 칸이 0인지 본다. 설정 diff가 곧 판단 기록이다
+3. 일감 원천 정하기: (요약을 돌렸으면 그 일감 칸 후보까지 들어간) `node map candidates`의 JSON을 `design-reviewer` 서브에이전트(Opus)에 준다. 브리프: 후보 목록 + 저장소 `.claude/profiles/*.md`(옛 자리 `.claude/*-profile.md`)가 적은 기록 위치 + "어느 칸이 안 끝난 일을 담나 — 원천이면 `sources` 항목(이름·files·sections/lines/checkbox·latest), 아니면 `notSources`(정규식 `파일#제목`)로 답해. 판단 근거 한 줄씩". 받은 답을 설정에 넣고 `check`로 숨은 칸이 0인지 본다. 설정 diff가 곧 판단 기록이다
 
 ## 1. 지도 (`node map scan`, 1~2초)
 - `map.json`(전체)·`MAP.md`(사람·에이전트가 읽는 지도: 열린 넘김·원천 일감 수, 폴더, 문서 목록 + 들어오는 링크 수 + 한 줄 요약, 번호 수)

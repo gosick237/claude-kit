@@ -1,6 +1,6 @@
 ---
 name: arch-sync
-description: 개발 구성 문서(개발환경·인프라 구성도·시스템 구조와 흐름)를 지금 저장소에 맞춘다. 지난 기준 커밋 이후의 git 이력에서 구조에 닿는 변경만 골라, 코드에서 확인한 사실로 바뀐 절과 Mermaid 그림만 고치고, 큰 그림은 archify로 보기 좋은 HTML 구조도까지 만든다. 문서·기획에 적힌 이름이 코드에 있는지 어긋남도 본다. 저장소마다 다른 것(문서 위치, 볼 폴더, 출처 표, 대조할 문서)은 `.claude/arch-profile.md` 한 파일에. "/arch-sync", "아키텍처 최신화", "구성도 다시 그려 줘", "문서랑 코드 맞나 봐", "/arch-sync check" 같은 요청에 쓴다. 문서와 상관없이 그림 한 장만 필요하면 archify.
+description: 개발 구성 문서(개발환경·인프라 구성도·시스템 구조와 흐름)를 지금 저장소에 맞춘다. 지난 기준 커밋 이후의 git 이력에서 구조에 닿는 변경만 골라, 코드에서 확인한 사실로 바뀐 절과 Mermaid 그림만 고치고, 큰 그림은 archify로 보기 좋은 HTML 구조도까지 만든다. 문서·기획에 적힌 이름이 코드에 있는지 어긋남도 본다. 저장소마다 다른 것(문서 위치, 볼 폴더, 출처 표, 대조할 문서)은 `.claude/profiles/dev.md`에. "/arch-sync", "아키텍처 최신화", "구성도 다시 그려 줘", "문서랑 코드 맞나 봐", "/arch-sync check" 같은 요청에 쓴다. 문서와 상관없이 그림 한 장만 필요하면 archify.
 ---
 
 # arch-sync — 구성 문서를 코드에 맞추기
@@ -9,7 +9,7 @@ description: 개발 구성 문서(개발환경·인프라 구성도·시스템 �
 
 ## 0. 시작할 때
 
-프로필을 읽는다: 프로젝트 지침이 가리키는 곳 → 저장소 `.claude/arch-profile.md`. 없으면 [references/profile-template.md](references/profile-template.md)로 만든다(저장소를 읽어 채울 칸은 채워서 보여 주고 빈칸만 묻는다).
+프로필을 읽는다: 저장소 `.claude/profiles/dev.md`의 "구성 문서" 절 → 없으면 옛 자리 `.claude/arch-profile.md`. 둘 다 없으면 `project-setup`의 [개발 기본형](../project-setup/profiles/dev.md) "구성 문서" 절을 저장소를 읽어 채워 보여 주고 빈칸만 묻는다.
 
 프로필의 경로가 실제로 있는지 먼저 본다. 없는 경로가 있으면 폴더가 옮겨진 것이다 — `git log --follow`·`git ls-files`로 새 자리를 찾아 **프로필부터** 고치고 이어 간다. 없는 경로를 그냥 넘기면 "바뀐 것 없음"으로 잘못 끝난다.
 
