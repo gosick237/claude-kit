@@ -11,16 +11,15 @@ description: 프로젝트를 프로파일한다 — 저장소를 읽고 분야 �
 
 분야마다 파일 하나, 저장소의 `.claude/profiles/`에 둔다.
 
-| 파일 | 분야 | 먼저 읽을 스킬 | 기본형 |
-|---|---|---|---|
-| `planning.md` | 기획 | `product-planning` | [profiles/planning.md](profiles/planning.md) |
-| `ux.md` | UX/UI(흐름·문구, 색·글자·브랜드) | `screen-design` | [profiles/ux.md](profiles/ux.md) |
-| `dev.md` | 개발(앱·웹·서버) | `implementation` | [profiles/dev.md](profiles/dev.md) |
-| `art.md` | 아트(캐릭터·사물·배경·장면·화풍) | `asset-gen` | [profiles/art.md](profiles/art.md) |
+| 파일 | 분야 | 먼저 읽을 스킬 | 기본형 | 저장소용 틀 |
+|---|---|---|---|---|
+| `planning.md` | 기획 | `product-planning` | [profiles/planning.md](profiles/planning.md) | [templates/planning.md](templates/planning.md) |
+| `ux.md` | UX/UI(흐름·문구, 색·글자·브랜드) | `screen-design` | [profiles/ux.md](profiles/ux.md) | [templates/ux.md](templates/ux.md) |
+| `dev.md` | 개발(앱·웹·서버) | `implementation` | [profiles/dev.md](profiles/dev.md) | [templates/dev.md](templates/dev.md) |
+| `art.md` | 아트(캐릭터·사물·배경·장면·화풍) | `asset-gen` | [profiles/art.md](profiles/art.md) | [templates/art.md](templates/art.md) |
 
-기본형은 두 부분이다.
-- **산출물 안내**: 무엇인가, 사용자가 어떤 말을 할 때 걸리나, 없으면 생기는 일, 언제 필요한가, 무엇으로 만드나. 저장소로 옮기지 않고 여기서 읽는다
-- **저장소용 틀**: 이것만 베껴 채운다
+- **기본형**은 그 분야를 아는 사람의 지식이다: 스킬(언제 무엇을) + 전문지식(작업 단위와 업무 가이드, 산출물, 도구, 용어). 저장소로 옮기지 않고 늘 여기서 읽는다
+- **저장소용 틀**은 상태, 위치, 정한 값(쓰기로 한 도구 포함)의 빈칸이다. 이것만 `.claude/profiles/`로 베껴 채운다. 지식은 베끼지 않는다
 
 **순서와 방법은 프로필에 적지 않는다.** 스킬이 원본이다. 베끼면 저장소마다 낡는다.
 
