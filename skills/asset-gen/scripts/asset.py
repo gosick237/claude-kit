@@ -4,11 +4,13 @@
          확장자는 agy가 준 대로 붙는다(대개 .jpg). 옆에 <이름>.json 기록
   python asset.py cut <시트> <나올 폴더> --names "a,b;c,-" [--align feet|pose] [--height px]
          pose에서: [--base 서기] 높이를 이 칸에 맞춤  [--head 우산=812] 머리 가운데를 시트 x로 직접
+         [--canvas 216x288] 모두 이 크기의 틀에, 아래 가운데로(지금 쓰는 파일과 px를 맞출 때)
   python asset.py board <판.png> <통과한 그림> <같은 포즈의 새 그림> <새 그림> ... [--small 64]
   python asset.py place <장면.png> <배경> --put "소품.png,가운데x,발y,높이" ...
   python asset.py test        생성 없이 스스로 시험
 
 끝 값: 0 됨 · 1 안 됨 · 3 그림은 저장했지만 참고 그림이 들어갔는지 확인 못 함 · 4 잘랐지만 바탕색이 남음
+       5 한도·로그인·혼잡으로 막힘(다른 그림도 안 되니 멈출 것)
 """
 import argparse
 import datetime
@@ -40,6 +42,15 @@ ASK_REFS = "Pass these files as the tool's input images (ImagePaths), in this or
 
 
 # ---- 만들기 ----
+
+class Blocked(ValueError):
+    """이 그림만이 아니라 agy가 막힌 것."""
+
+
+# shortcut: 오류 글의 낱말로 가린다(agy에 오류 종류 칸이 없음), 못 가리면 끝 값 1. agy가 칸을 주면 바꾼다
+PICTURES = (".jpg", ".jpeg", ".png", ".webp")
+BLOCKED = re.compile(r"\b(429|503)\b|quota|rate.?limit|resource.?exhausted|unavailable|overloaded|"
+                     r"authentication|not (logged|signed) in|log ?in required", re.I)
 
 def made_file(out, brain):
     """agy의 답(JSON)에서 만든 그림의 경로. 실패해도 끝 값이 0일 수 있어 파일이 있는지로 가린다."""
@@ -76,7 +87,7 @@ def make(target, brief, refs, aspect, run=subprocess.run, brain=BRAIN):
     target = pathlib.Path(target).resolve()
     if target.suffix or not target.parent.is_dir():
         raise ValueError(f"새 그림은 있는 폴더 안의 확장자 없는 이름이어야 함: {target}")
-    if list(target.parent.glob(f"{target.name}.*")):
+    if any(target.with_name(target.name + x).exists() for x in (*PICTURES, ".json")):  # 지시 글 .txt는 옆에 있어도 됨
         raise ValueError(f"이미 있음(덮어쓰지 않음, 이름 끝에 -v2): {target}")
     if len(refs) > MAX_REFS:
         raise ValueError(f"참고 그림은 {MAX_REFS}장까지")
@@ -95,11 +106,11 @@ def make(target, brief, refs, aspect, run=subprocess.run, brain=BRAIN):
                     capture_output=True, encoding="utf-8", errors="replace", timeout=600)
             src = made_file(r.stdout or "{}", brain)
         except (ValueError, subprocess.TimeoutExpired) as e:
-            left = [str(f) for f in brain.glob("*/*.*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+            left = [str(f) for f in brain.glob("*/*.*") if f.suffix.lower() in PICTURES
                     and f.stat().st_mtime >= since]
-            raise ValueError(f"{'600초를 넘김' if r is None else e}"
-                             + (f" (끝 값 {r.returncode}) {(r.stderr or '')[-300:]}" if r else "")
-                             + (f"\n그 사이 생긴 그림(다시 만들기 전에 볼 것): {left}" if left else "")) from None
+            why = f"{e} (끝 값 {r.returncode}) {(r.stderr or '')[-300:]}" if r else "600초를 넘김"
+            kind = Blocked if r and BLOCKED.search(why) else ValueError
+            raise kind(why + (f"\n그 사이 생긴 그림(다시 만들기 전에 볼 것): {left}" if left else "")) from None
     image_name = re.sub(r"_\d+$", "", src.stem)  # agy는 이름 뒤에 _<시각>을 붙인다
     calls = tool_calls(brain, since, image_name)
     used = next((c for c in calls if c.get("ImageName") == image_name), {})
@@ -197,7 +208,7 @@ def holes(alpha):
     return round(100 * (a == 0).sum() / max((a != 128).sum(), 1), 1)
 
 
-def cut(sheet, outdir, names, align="feet", height=None, base=None, heads=None):
+def cut(sheet, outdir, names, align="feet", height=None, base=None, heads=None, canvas=None):
     rows = [[n.strip() for n in r.split(",")] for r in names.split(";")]
     flat = [n for r in rows for n in r if n != "-"]
     if len(set(flat)) != len(flat) or not all(re.fullmatch(r"[\w-]+", n) for n in flat):
@@ -220,7 +231,6 @@ def cut(sheet, outdir, names, align="feet", height=None, base=None, heads=None):
     scale = height / measured if height else 1
     if scale > 1:
         raise ValueError(f"늘리지 않음: 시트에서 {base or '가장 큰 것'}이 {measured}px")
-    outdir.mkdir(parents=True, exist_ok=True)
     boxes = {}
     for name, (x0, y0, x1, y1) in parts:
         if align == "feet":  # 물건: 딱 맞게. 기준점은 그림 아래 가운데
@@ -233,7 +243,7 @@ def cut(sheet, outdir, names, align="feet", height=None, base=None, heads=None):
         floor = {n: max(b[3] for m, b in parts if m in r) for r in rows for n in r}
         half = max(max(c - x0, x1 - c) for c, x0, x1, _ in boxes.values()) + pad
         boxes = {n: (c - half, floor[n] - tallest, c + half, floor[n]) for n, (c, *_) in boxes.items()}
-    report = []
+    report, pieces = [], {}
     for name, (x0, y0, x1, y1) in parts:
         piece = Image.new("RGBA", img.size)  # 틀이 옆 칸에 걸쳐도 옆 그림이 안 들어오게 이 칸만 옮긴다
         cell = (max(x0 - pad, 0), max(y0 - pad, 0), min(x1 + pad, img.width), y1)
@@ -241,9 +251,18 @@ def cut(sheet, outdir, names, align="feet", height=None, base=None, heads=None):
         piece = piece.crop(boxes[name])
         if scale < 1:
             piece = piece.resize((max(1, round(piece.width * scale)), max(1, round(piece.height * scale))), Image.LANCZOS)
-        piece.save(outdir / f"{name}.png")
+        if canvas:
+            if piece.width > canvas[0] or piece.height > canvas[1]:
+                raise ValueError(f"{name}이 {piece.width}x{piece.height}라 틀 {canvas[0]}x{canvas[1]}에 안 들어감(--height를 줄일 것)")
+            frame = Image.new("RGBA", canvas)
+            frame.paste(piece, ((canvas[0] - piece.width) // 2, canvas[1] - piece.height))
+            piece = frame
+        pieces[name] = piece
         shown = (np.asarray(img.getchannel("A"))[y0:y1, x0:x1] > 0).sum()
         report.append((name, piece.size, round(100 * spill[y0:y1, x0:x1].sum() / shown, 2), holes(piece.getchannel("A"))))
+    outdir.mkdir(parents=True, exist_ok=True)
+    for name, piece in pieces.items():  # 다 된 뒤에 한꺼번에: 중간에 막혀도 반만 나오지 않게
+        piece.save(outdir / f"{name}.png")
     return report, lost
 
 
@@ -372,6 +391,10 @@ def test():
         for n, top in (("a", 21), ("b", 1), ("c", 21)):
             box = Image.open(d / "two" / f"{n}.png").getchannel("A").point(lambda v: v > 127).getbbox()
             assert box[3] == 71 and abs(box[1] - top) <= 1, (n, box)
+        rep, _ = cut(d / "t.png", d / "fit", "a,b;c,-", height=40, canvas=(60, 44))
+        assert {x[1] for x in rep} == {(60, 44)} and Image.open(d / "fit" / "b.png").getpixel((30, 43))[3] > 127, rep
+        fails("안 들어감", cut, d / "t.png", d / "nofit", "a,b;c,-", height=40, canvas=(60, 30))
+        assert not (d / "nofit").exists()
         board(d / "b2.png", [d / "two" / f"{n}.png" for n in "abc"], 40)
         place(d / "p.png", d / "t.png", [f"{d / 'two' / 'a.png'},120,200,40"])
         assert Image.open(d / "p.png").getpixel((120, 190))[:3] == (0, 0, 128)
@@ -400,6 +423,7 @@ def test():
                 return subprocess.CompletedProcess(cmd, 0, json.dumps({"response": reply or f"ok\n{made}\n", **extra}), "")
             return run
         ref = d / "out" / "a.png"
+        (d / "n.txt").write_text("brief", encoding="utf-8")  # 지시 글을 원본 옆에 두는 꼴(batch.md)
         note = make(d / "n", "brief", [ref], "3:2", fake(), brain)
         assert note["refs_sent"] == 1 and note["sent_prompt"] == "p" and (d / "n.json").is_file()
         assert make(d / "n2", "brief", [ref], "3:2", fake(refs=False), brain)["refs_sent"] == 0
@@ -411,6 +435,12 @@ def test():
         fails("거부된", make, d / "m", "b", [], "1:1", fake(denied_actions=["copy"]), brain)
         assert not list(d.glob("m.*"))
         make(d / "u", "b", [], "1:1", fake((brain / "c" / "cat_1.jpg").as_uri()), brain)  # file:// 꼴의 답
+
+        for text, kind in (("quota exceeded", Blocked), ("I could not draw that", ValueError)):
+            try:
+                make(d / "m", "b", [], "1:1", fake(text), brain)
+            except ValueError as e:
+                assert type(e) is kind, (text, e)
 
         def slow(cmd, **k):
             raise subprocess.TimeoutExpired(cmd, 600)
@@ -442,6 +472,7 @@ def main():
     c.add_argument("--height", type=int, help="가장 큰 것의 높이 px. 나머지는 같은 비율")
     c.add_argument("--base", help="--height를 이 칸의 키에 맞춘다(물건을 든 포즈가 더 클 때)")
     c.add_argument("--head", action="append", default=[], help="이름=시트 x. 머리 가운데를 직접 줄 때")
+    c.add_argument("--canvas", type=lambda t: tuple(map(int, t.split("x"))), help="216x288 꼴")
     b = sub.add_parser("board")
     b.add_argument("target")
     b.add_argument("files", nargs="+")
@@ -464,7 +495,7 @@ def main():
                 sys.exit(3)
         elif a.cmd == "cut":
             heads = {n: int(x) for n, x in (h.split("=") for h in a.head)}
-            report, lost = cut(a.sheet, a.outdir, a.names, a.align, a.height, a.base, heads)
+            report, lost = cut(a.sheet, a.outdir, a.names, a.align, a.height, a.base, heads, a.canvas)
             for name, size, spill, hole in report:
                 print(f"{name} {size[0]}x{size[1]} 바탕색 남음 {spill}%{' <- 볼 것' if spill > 0.1 else ''} · 안쪽 구멍 {hole}%")
             if lost:
@@ -476,6 +507,9 @@ def main():
             place(a.target, a.background, a.put)
         else:
             test()
+    except Blocked as e:
+        print(f"막힘: {e}", file=sys.stderr)
+        sys.exit(5)
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
         sys.exit(f"안 됨({type(e).__name__}): {e}")
 
