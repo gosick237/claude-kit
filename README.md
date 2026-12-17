@@ -24,6 +24,7 @@
 | | `/ux-writing` | 화면 문구 쓰기·검토: 처음 보는 눈 먼저 → 종류별 관례(Material·Apple·토스 등 근거 URL) → 저장소 문구 원칙 → 고칠 문구. 사실이 바뀌는 안은 사용자 결정(말투·용어집은 `.claude/ux-profile.md`가 가리키는 문서) | — |
 | | `/visual-design` | 정해진 내용을 어떻게 보이게 할지: 보이는 순서 먼저 → 브랜드 색을 바로 굳히지 않는 관문 → 대표 화면 안 비교 → 쓰임 이름 규칙 → 코드 테마 확인 → 퍼뜨리기. 모양 일의 주인 표도 여기(저장소 값은 `.claude/ux-profile.md`) | — |
 | | `/brand-design` | 인상·하지 않을 것 → 서로 다른 방향 2~3개 → 흑백·작은 크기 검수 → 브랜드 시트·아이콘 규격. 색은 화면에 재료로만 넘김(같은 프로필) | — |
+| | `/asset-gen` | 캐릭터(같은 인물의 포즈)와 오브젝트·배경(같은 카메라·광원·크기) 그림을 `agy`로 만들고, 단색 바탕을 지워 자르고, 나란히 보기 판으로 판정. 스크립트는 혼자서도 돎(`agy` 설치·로그인, Python의 Pillow·numpy 필요). 화풍·크기표는 저장소의 그림 기준 문서에서 | — |
 | | `ux-deslop` | 웹·모바일 앱 화면의 AI 티 재고 고치기: 점검 목록은 공통, 재는 법은 웹(계산된 스타일)과 안드로이드 Compose(코드·기기·픽셀) 따로, iOS는 아직(저장소별 프로필) | — |
 | | `/arch-sync` | 구성 문서(개발환경·인프라·시스템 구조)를 지난 기준 커밋 뒤 바뀐 코드에 맞추기, 큰 그림은 archify로, 문서 ↔ 코드 어긋남 보고(저장소별 `.claude/arch-profile.md`) | — |
 | | `/qa-round` | 테스터 한 회차: 1부 써 보기(명세 안 읽고 과업·휴리스틱·심각도) → 2부 명세 대조, 묶어서 이슈(저장소별 프로필) | — |
@@ -82,5 +83,6 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 | `security-reviewer` | affaan-m/ECC | MIT (`licenses/LICENSE-ECC`) |
 | `work-map` | 직접 작성. 캐시 키·신뢰도 구분 발상만 safishamsi/graphify(코드는 안 가져옴) | — |
 | `visual-design`·`brand-design` | 직접 작성. 읽어 본 공개 스킬(생각만 참고)은 각 `references/basis.md`·`icon-specs.md` 끝에 | — |
+| `asset-gen` | 직접 작성. agy 사실과 근거는 `references/agy.md` | — |
 | `arch-sync` | 직접 작성. 문서 ↔ 코드 어긋남 보고 방식만 google/elephant-goldfish-model에서 | — |
 | 그 밖 | 직접 작성 | — |

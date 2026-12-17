@@ -29,7 +29,7 @@ description: 프로젝트의 작업 방식을 읽고 역할 체계를 선언한�
    - `CLAUDE.md`, `.claude/rules/*`(`paths:`로 특정 폴더에만 걸리는 규칙 포함), `HANDOFF.md`·`README.md` 목차, `.claude/agents/*`, `.claude/skills/` 목록, 최상위 폴더
    - 뽑을 것: 영역(폴더·맡는 일·스킬·규칙·넘김 방식), 기록 규칙, 결정 등급, 빌드·같이 쓰는 자원 규칙, 기존 에이전트, 이미 정한 모델 규칙
    - `~/.claude/agents/`에 공통 5개가 있는지, 저장소에 공통 역할과 같은 이름 파일(덮어쓰기)·옛 역할 파일이 있는지
-   - **사용자 단계 스킬**(`~/.claude/skills/`, 각 `SKILL.md` description)도 읽는다. 저장소에 없어도 영역에 맞는 스킬(예: 기획 ← `pm`·`feature-plan`·`product-marketing`·`onboarding`·`interview-me`, UX ← `ux`·`ux-writing`·`visual-design`·`brand-design`·`ux-deslop`·`qa-round`, 개발 ← `dev`·`source-driven`·`qa-round`)을 그 영역에 잇는다 — 깔려 있어도 명단에 없으면 그 영역 세션은 모른다
+   - **사용자 단계 스킬**(`~/.claude/skills/`, 각 `SKILL.md` description)도 읽는다. 저장소에 없어도 영역에 맞는 스킬(예: 기획 ← `pm`·`feature-plan`·`product-marketing`·`onboarding`·`interview-me`, UX ← `ux`·`ux-writing`·`visual-design`·`brand-design`·`asset-gen`·`ux-deslop`·`qa-round`, 개발 ← `dev`·`source-driven`·`qa-round`)을 그 영역에 잇는다 — 깔려 있어도 명단에 없으면 그 영역 세션은 모른다
    - 영역마다 플레이북 스킬이 있는지, 그 프로필 파일이 저장소에 있는지
 2. **초안**
    - `roles.md`: `templates/roles.md`의 빈칸(`<…>`)을 모두 채우거나 그 줄을 지운다. 영역 표는 프로젝트 말로
