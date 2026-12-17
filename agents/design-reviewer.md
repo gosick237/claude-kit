@@ -1,6 +1,6 @@
 ---
-name: critic
-description: 판단이 무거운 일 담당(모든 프로젝트 공통, Opus). 대화 맥락 없이 문서·설계만 읽고 허점·과한 설계·더 작은 길을 찾거나, 설계 대안의 득실을 비교하거나, 여러 문서를 엮어 결론을 낸다. 큰 설계 결정 전, "대안 비교해", "이 설계 맞아?", "이 문서들 엮어서 결론 내 줘" 같은 일에. 단순 조사·훑기·대조는 scout·explorer. 금붕어 리뷰(goldfish-review)의 리뷰어도 이 역할로 띄운다.
+name: design-reviewer
+description: 기획·설계 문서나 화면 시안을 맥락 없는 새 눈으로 볼 때 쓴다 — 허점·과한 설계·더 작은 길 찾기, 대안 비교, 여러 문서를 엮어 결론 내기. 위치와 가장 작은 고침이 달린 지적을 돌려준다. 큰 설계 결정 전, "대안 비교해", "이 설계 맞아?", 금붕어 리뷰의 리뷰어. 쓰지 않을 때는 단순 조사·훑기(web-researcher, repo-explorer), 화면 문구(copy-reviewer), 그림 판정(asset-reviewer), 코드 리뷰(내장 /code-review).
 tools: Read, Grep, Glob
 model: opus
 effort: medium

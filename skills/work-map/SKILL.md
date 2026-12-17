@@ -1,6 +1,6 @@
 ---
 name: work-map
-description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구조 제외) — 프로젝트 폴더 구조(일감·문서 / 소스코드), 번호(기능 F-xx·제약·질문·ADR)의 정의·언급, 문서 사이 관계(링크·파일명·같은 번호), 일감(worklog 넘김 ⇢ + QA 회차 남은 일·열린 질문 같은 저장소마다 다른 일감 칸)과 처리 여부, 이슈 닫힘을 스크립트로 모아 `.claude/work-map/`에 지도를 만든다. 문서 요약·일감 칸 후보는 Haiku(mapper), 어느 칸을 일감 원천으로 삼을지는 Opus(critic)가 판단한다. 스킬마다 다른 곳을 보다 일감을 놓치지 않게 열린 일감 목록을 하나로 모은다. "/work-map", "지도 갱신", "F-66 관련 전부", "이 기능 어디 어디 있어", "이 문서랑 엮인 문서", "열린 넘김", "안 끝난 일 전부", "번호 겹침 봐", 세션 시작 훅 설치를 물을 때 쓴다. 열린 일감을 받는 쪽별로 나눠 세션을 띄우는 건 task-triage.
+description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구조 제외) — 프로젝트 폴더 구조(일감·문서 / 소스코드), 번호(기능 F-xx·제약·질문·ADR)의 정의·언급, 문서 사이 관계(링크·파일명·같은 번호), 일감(worklog 넘김 ⇢ + QA 회차 남은 일·열린 질문 같은 저장소마다 다른 일감 칸)과 처리 여부, 이슈 닫힘을 스크립트로 모아 `.claude/work-map/`에 지도를 만든다. 문서 요약·일감 칸 후보는 Haiku로, 어느 칸을 일감 원천으로 삼을지는 Opus로 판단한다. 스킬마다 다른 곳을 보다 일감을 놓치지 않게 열린 일감 목록을 하나로 모은다. "/work-map", "지도 갱신", "F-66 관련 전부", "이 기능 어디 어디 있어", "이 문서랑 엮인 문서", "열린 넘김", "안 끝난 일 전부", "번호 겹침 봐", 세션 시작 훅 설치를 물을 때 쓴다. 열린 일감을 받는 쪽별로 나눠 세션을 띄우는 건 task-triage.
 ---
 
 # work-map — 일감 지도
@@ -24,17 +24,18 @@ description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구�
 | 일 | 모델 | 언제 | 안 하는 때 |
 |---|---|---|---|
 | 지도 만들기(`scan`·`brief`·`open`·`show`·`check`) | 없음(스크립트) | 세션 시작 훅·부를 때마다 | — |
-| 문서 요약·역할·일감 칸 후보 | Haiku(`mapper`) | 사용자가 `/work-map`을 부르고 `todo`가 5개 이상일 때 | 훅, worktree(캐시는 메인 checkout 하나), 바뀐 문서 5개 미만 |
-| 일감 원천 판단 | Opus(`critic`) | 처음 설정할 때, `check`가 "숨은 일감 칸"을 새로 알릴 때 | 그 밖엔 안 함 — 정한 결과는 설정에 남음 |
-| 넘김·일감 판정 | Haiku(`mapper`) | task-triage·사용자가 부를 때, 한 번에 `judge --limit`(기본 40) | 이미 판정한 것(판정 파일에 남음) |
+| 문서 요약·역할·일감 칸 후보 | Haiku(`repo-explorer`) | 사용자가 `/work-map`을 부르고 `todo`가 5개 이상일 때 | 훅, worktree(캐시는 메인 checkout 하나), 바뀐 문서 5개 미만 |
+| 일감 원천 판단 | Opus(`design-reviewer`) | 처음 설정할 때, `check`가 "숨은 일감 칸"을 새로 알릴 때 | 그 밖엔 안 함 — 정한 결과는 설정에 남음 |
+| 넘김·일감 판정 | Haiku(`repo-explorer`) | task-triage·사용자가 부를 때, 한 번에 `judge --limit`(기본 40) | 이미 판정한 것(판정 파일에 남음) |
 
 - 모두 Agent 도구 서브에이전트라 **구독 한도**에서 나간다(`ANTHROPIC_API_KEY`로 로그인한 세션이면 종량 과금). 시작 전에 "무엇 N개, 에이전트 M개(모델)"를 한 줄 알린다
+- **Haiku로 띄우는 법**: `repo-explorer`에 `model: haiku`, `effort: low`를 인자로 준다(안 주면 파일 값인 Sonnet으로 돈다). 브리프 첫 줄은 "먼저 `~/.claude/skills/work-map/references/read-brief.md`를 읽고 <문서 요약|일감 판정> 절대로 한다"
 - 매일 돌리지 않는다. 훅은 토큰 0이고, LLM 일은 위 "언제"에 걸릴 때만
 
 ## 0. 설정 (처음 한 번)
 1. `.claude/work-map.json` 초안(꼴은 `references/config.md`): 번호 패턴·정의 파일은 `CLAUDE.md`·기획 문서에서, worklog 꼴은 `CLAUDE.md` 작업 기록 절·`worklog/README.md`에서. 기본값과 다르면 `worklog` 객체로. `.gitignore`에 `.claude/work-map/`
 2. `node map scan` → `open --all`로 넘김 몇 개가 맞게 잡히는지 눈으로 본다. `brief`에 "주의: … 항목이 0개"가 나오면 worklog 꼴이 틀린 것
-3. 일감 원천 정하기: (요약을 돌렸으면 그 일감 칸 후보까지 들어간) `node map candidates`의 JSON을 `critic` 서브에이전트(Opus)에 준다. 브리프: 후보 목록 + 저장소 `.claude/*-profile.md`가 적은 기록 위치 + "어느 칸이 안 끝난 일을 담나 — 원천이면 `sources` 항목(이름·files·sections/lines/checkbox·latest), 아니면 `notSources`(정규식 `파일#제목`)로 답해. 판단 근거 한 줄씩". 받은 답을 설정에 넣고 `check`로 숨은 칸이 0인지 본다. 설정 diff가 곧 판단 기록이다
+3. 일감 원천 정하기: (요약을 돌렸으면 그 일감 칸 후보까지 들어간) `node map candidates`의 JSON을 `design-reviewer` 서브에이전트(Opus)에 준다. 브리프: 후보 목록 + 저장소 `.claude/*-profile.md`가 적은 기록 위치 + "어느 칸이 안 끝난 일을 담나 — 원천이면 `sources` 항목(이름·files·sections/lines/checkbox·latest), 아니면 `notSources`(정규식 `파일#제목`)로 답해. 판단 근거 한 줄씩". 받은 답을 설정에 넣고 `check`로 숨은 칸이 0인지 본다. 설정 diff가 곧 판단 기록이다
 
 ## 1. 지도 (`node map scan`, 1~2초)
 - `map.json`(전체)·`MAP.md`(사람·에이전트가 읽는 지도: 열린 넘김·원천 일감 수, 폴더, 문서 목록 + 들어오는 링크 수 + 한 줄 요약, 번호 수)
@@ -53,7 +54,7 @@ description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구�
 
 ## 2. 요약·역할·일감 칸 후보 (Haiku)
 1. `node map todo` → 요약이 없거나 낡았거나 역할이 없는 문서(JSON: file·lines·sha). 5개 미만이면 건너뛴다
-2. 줄 합 6,000줄·20개 안으로 묶는다(같은 폴더끼리, 2,000줄 넘는 문서는 혼자). 묶음마다 `mapper`, **한 메시지에 병렬로**. 브리프: 묶음 JSON + "문서마다 `{file, sha, summary, role, todoSections}` 배열만"
+2. 줄 합 6,000줄·20개 안으로 묶는다(같은 폴더끼리, 2,000줄 넘는 문서는 혼자). 묶음마다 Haiku `repo-explorer` 하나, **한 메시지에 병렬로**. 브리프: 묶음 JSON + "문서마다 `{file, sha, summary, role, todoSections}` 배열만"
 3. 모은 배열을 `node map put`의 표준 입력으로 — Bash 도구면 heredoc, PowerShell이면 파일에 쓰고 `Get-Content 파일 | node map put` → `node map scan`
 
 ## 3. 쓰는 법 (에이전트가 찾을 때 — grep보다 먼저)
@@ -65,8 +66,8 @@ description: 저장소를 지식 그래프로 매핑한다(지금은 코드 구�
 
 ## 4. 판정 (확인 필요·그 전 미확인)
 1. `node map judge [--limit 40]` → 아직 판정 안 한 일감(JSON: `{key, at, text, by}`)
-2. `mapper`에 준다. 받는 꼴 `{key, state, why}` — `state`는 처리됨 · 일부 · 안 됨 · 모름(지도에선 닫힘 · 확인 필요 · 열림 · 열림)
-3. `node map verdict`의 표준 입력으로 저장(메인 checkout의 `.claude/work-map/verdicts.json`). 다음 `scan`부터 반영되고 다시 묻지 않는다. 판정이 의심스러우면(근거가 `모름`이거나 사용자가 반박) 그 몇 개만 `explorer`(Sonnet)로 다시 본다
+2. Haiku `repo-explorer`에 준다. 받는 꼴 `{key, state, why}` — `state`는 처리됨 · 일부 · 안 됨 · 모름(지도에선 닫힘 · 확인 필요 · 열림 · 열림)
+3. `node map verdict`의 표준 입력으로 저장(메인 checkout의 `.claude/work-map/verdicts.json`). 다음 `scan`부터 반영되고 다시 묻지 않는다. 판정이 의심스러우면(근거가 `모름`이거나 사용자가 반박) 그 몇 개만 `model` 없이(Sonnet) 다시 본다
 - 판정으로 worklog 옛 항목을 고치지 않는다
 
 ## 5. 세션 시작 훅 (한 줄)

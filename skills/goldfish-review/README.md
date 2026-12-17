@@ -9,7 +9,7 @@
 /goldfish-review docs/plan.md 3장
 ```
 
-기획·요구 문서를 크게 고친 뒤, 큰 구현을 시작하기 전에 부른다. 리뷰어 3~4명(`critic` 역할, Opus)이 병렬로 돌아서 토큰을 꽤 쓴다 → 문장 수정 같은 작은 변경엔 쓰지 않는다.
+기획·요구 문서를 크게 고친 뒤, 큰 구현을 시작하기 전에 부른다. 리뷰어 3~4명(`design-reviewer`, Opus)이 병렬로 돌아서 토큰을 꽤 쓴다 → 문장 수정 같은 작은 변경엔 쓰지 않는다.
 
 저장소마다 다른 것(설계 원칙·확정 목록 문서, 문서 고치는 순서, 기록 규칙, 프로젝트만의 위험)은 스킬이 1단계에서 그 저장소의 `CLAUDE.md`·`.claude/rules/`·`HANDOFF.md`·`README.md`를 보고 찾는다. 저장소에 `.claude/skills/goldfish-review/`가 따로 있으면 그쪽이 이긴다.
 
@@ -21,7 +21,7 @@
 
 | 원본 | 여기 | 바꾼 점 |
 | --- | --- | --- |
-| `skills/egm-review/SKILL.md` (426줄, 5단계) | `SKILL.md` | 한 번에 병렬로 돌리는 한 단계로 줄임. 산출물 파일(`design_draft.md` 등) 대신 채팅 표 + 기존 문서·기록에 반영. 기준 문서(설계 원칙·확정 목록)를 저장소에서 찾아 읽을거리에 넣는 단계, 저장소의 문서 순서·기록 규칙을 따르는 단계 추가. 리뷰어는 공통 역할 `critic`으로 띄움 |
+| `skills/egm-review/SKILL.md` (426줄, 5단계) | `SKILL.md` | 한 번에 병렬로 돌리는 한 단계로 줄임. 산출물 파일(`design_draft.md` 등) 대신 채팅 표 + 기존 문서·기록에 반영. 기준 문서(설계 원칙·확정 목록)를 저장소에서 찾아 읽을거리에 넣는 단계, 저장소의 문서 순서·기록 규칙을 따르는 단계 추가. 리뷰어는 공통 역할 `design-reviewer`로 띄움 |
 | `agents/zoom_out.md` | `reviewers/zoom-out.md` | BRAINSTORM 모드 뺌. 기준을 "받은 설계 원칙 문서, 없으면 자원·근거 + 레이어 경계 + 중복 금지"로 |
 | `agents/comprehension.md` | `reviewers/comprehension.md` | 바꿔 쓰기 우선 규칙 유지. 프로젝트만의 이름(ID·판·개념 이름) 예시를 일반화 |
 | `agents/design_critic.md` | `reviewers/design-critic.md` | 서버 확장성 대신 플랫폼·실행 환경·비용·허락·동시성·조용한 실패. 저장소 규칙·제약 문서에 위험 목록이 있으면 그것을 먼저 |

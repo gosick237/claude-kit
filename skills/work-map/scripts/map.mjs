@@ -25,7 +25,7 @@ const SUMMARY_V = 1; // 요약 지시문을 바꾸면 올린다(옛 요약이 �
 // 일감 칸처럼 보이는 제목 말(원천 후보 찾기용). 원천으로 확정되지 않았으면 check가 '숨은 일감 칸'으로 알린다
 const TODO_HEAD = new RegExp(cfg.todoHeadings || '남은|못 본|안 한|넘김|후보|할 일|TODO|열린|미해결|보류|막힘|다음에|follow.?up|open items?', 'i');
 const STATE_KO = { open: '열림', unclear: '확인 필요', closed: '닫힘' };
-const VERDICT = { 처리됨: 'closed', 일부: 'unclear', '안 됨': 'open', 모름: 'open' }; // mapper 판정 → 지도 상태
+const VERDICT = { 처리됨: 'closed', 일부: 'unclear', '안 됨': 'open', 모름: 'open' }; // Haiku 판정 → 지도 상태
 // worklog 꼴: 기본은 킷 task-triage 꼴(`## HH:MM [태그] 제목`, `- ⇢받는쪽: …`, 인용 `HH:MM [태그]`). 저장소마다 설정으로 바꾼다
 const WL = typeof cfg.worklog === 'object' ? cfg.worklog : { dir: cfg.worklog };
 const wlRe = (k, d, fl = 'u') => (WL[k] === '' ? null : new RegExp(WL[k] ?? d, fl));
@@ -380,7 +380,7 @@ function judge(map) {
     .reverse().slice(0, lim).map((h) => ({ key: h.key, at: h.at, text: h.text.slice(0, 200), by: h.by || null }));
   console.log(JSON.stringify(list));
 }
-// stdin: [{key, state: 처리됨|일부|안 됨|모름, why}] — mapper 판정을 저장(다음 scan부터 반영, 다시 묻지 않음)
+// stdin: [{key, state: 처리됨|일부|안 됨|모름, why}] — Haiku 판정을 저장(다음 scan부터 반영, 다시 묻지 않음)
 function verdict() {
   const add = JSON.parse(fs.readFileSync(0, 'utf8'));
   const f = path.join(cacheDir, 'verdicts.json'); const v = readJson(f, {}); let n = 0;
@@ -394,7 +394,7 @@ function todo(map) {
   const list = Object.entries(map.docs).filter(([f, d]) => want.some((w) => f.startsWith(w)) && (!d.summary || d.summary.startsWith('(낡음)') || d.role === undefined));
   console.log(JSON.stringify(list.map(([f, d]) => ({ file: f, lines: d.lines, sha: d.sha }))));
 }
-// stdin: [{file, sha, summary, role, todoSections}] — mapper가 돌려준 요약·문서 역할·일감 칸 후보를 저장
+// stdin: [{file, sha, summary, role, todoSections}] — Haiku가 돌려준 요약·문서 역할·일감 칸 후보를 저장
 function put() {
   const add = JSON.parse(fs.readFileSync(0, 'utf8'));
   const f = path.join(cacheDir, 'summaries.json'); const s = readJson(f, {});

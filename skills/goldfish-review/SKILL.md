@@ -39,7 +39,7 @@ description: 대화 맥락을 모르는 새 서브에이전트(금붕어)가 기
 
 ## 2. 리뷰 돌리기
 
-리뷰어마다 서브에이전트 하나를 **한 메시지에 병렬로** 띄운다. `subagent_type: critic`(공통 역할, `~/.claude/agents/critic.md` — 브리프가 지정한 관점 파일을 읽고 그 관점대로 함). critic이 없는 환경이면 `general-purpose`에 `model: opus`를 준다. 프롬프트는 이것만:
+리뷰어마다 서브에이전트 하나를 **한 메시지에 병렬로** 띄운다. `subagent_type: design-reviewer`(`~/.claude/agents/design-reviewer.md` — 브리프가 지정한 관점 파일을 읽고 그 관점대로 함). 없는 환경이면 `general-purpose`에 `model: opus`를 준다. 프롬프트는 이것만:
 
 ```
 너는 금붕어 리뷰어다. 먼저 ~/.claude/skills/goldfish-review/reviewers/<리뷰어>.md 를 읽고 그 역할대로 한다.

@@ -1,6 +1,6 @@
 # 이동 구조 관례 — 머리 줄·사이드바·서랍·내 자리·목록·검증
 
-`information-architecture`가 쓰는 일반 관례. 2026-12 조사(`scout` 둘 + squad-room `docs/2-ux/14`·`20`의 조사에서 옮김). 근거는 줄 끝 `[n]` → 맨 아래 출처. **이 파일은 일반 관례다 — 이번 자리의 비슷한 제품 조사(`screen-design` 관문 2단계)를 대신하지 않는다.** 메뉴 하나 안(묶음·위험 동작·이름 꼴·접근성)은 [screen-design conventions](../../screen-design/references/conventions.md)가 원본.
+`information-architecture`가 쓰는 일반 관례. 2026-12 조사(`web-researcher` 둘 + squad-room `docs/2-ux/14`·`20`의 조사에서 옮김). 근거는 줄 끝 `[n]` → 맨 아래 출처. **이 파일은 일반 관례다 — 이번 자리의 비슷한 제품 조사(`screen-design` 관문 2단계)를 대신하지 않는다.** 메뉴 하나 안(묶음·위험 동작·이름 꼴·접근성)은 [screen-design conventions](../../screen-design/references/conventions.md)가 원본.
 
 표시: **[확인]** 공식 문서를 직접 읽음 · **[2차]** 검색 요약·제3자 글·다른 문서에서 옮김 · **[사용자]** 사용자 스크린샷 · **[추측]** 우리 판단. 표시가 없는 **기본값:**은 출처가 엇갈리거나 없어 우리가 고른 것.
 
