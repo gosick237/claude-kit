@@ -13,7 +13,7 @@ description: 프로젝트의 작업 방식을 읽고 역할 체계를 선언한�
 
 | 축 | 무엇 | 어디에 |
 |---|---|---|
-| **역할** = 일의 종류 | `scout`·`explorer`·`worker`(sonnet·high), `builder`·`critic`(opus·medium). 프로젝트 무관 리뷰어 `security-reviewer`·`ux-writer`(sonnet·high), 시각 디자이너 `visual-designer`(opus·medium, 화면이 있는 프로젝트만) | `~/.claude/agents/` 한 벌. 저장소 `.claude/agents/`의 같은 이름 파일이 이김 — 정말 다를 때만 덮는다 |
+| **역할** = 일의 종류 | `scout`·`explorer`·`worker`(sonnet·high), `builder`·`critic`(opus·medium). 프로젝트 무관 리뷰어 `security-reviewer`·`ux-writer`(sonnet·high), 시각 디자이너 `visual-designer`(opus·medium, 화면이 있는 프로젝트만), 에셋 아티스트 `asset-artist`(sonnet·high, 그림을 만드는 프로젝트만) | `~/.claude/agents/` 한 벌. 저장소 `.claude/agents/`의 같은 이름 파일이 이김 — 정말 다를 때만 덮는다 |
 | **영역** = 어디서 | 레이어(기획·UX·개발·서버 등): 폴더·정하는 것/맡지 않는 것·**플레이북**·스킬·지킬 규칙·넘김 | 저장소 `roles.md` 영역 표. 브리프 첫 줄 `역할: … · 영역: … · 띄우는 법: …`, 방은 `layer` 인자 |
 | **플레이북** = 그 영역 전문가의 일하는 법 | 영역 하나에 스킬 하나: 상황마다 무엇을 어떤 순서로, 단계마다 부를 스킬·역할. 저장소 값은 그 스킬의 프로필 파일(예: `.claude/pm-profile.md`) | 킷 스킬(기획 → `pm`, UX → `ux`, 개발·front·back·서버 → `dev`). 영역 표의 플레이북 칸이 가리키고, 그 영역으로 뜬 세션·`builder`가 맨 먼저 부른다 |
 | **띄우는 법** | 서브에이전트(결과가 이번 턴에 필요) / 세션(따로 끝나는 일) | 띄울 때 고름. 세션 의무는 `roles.md` "세션으로 뜰 때" 한 곳 |
