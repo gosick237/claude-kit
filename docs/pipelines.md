@@ -2,7 +2,7 @@
 
 무슨 일을 시키면 무엇이 어떤 순서로 도는지 보여 준다. **원본은 각 스킬의 `SKILL.md`**이고, 어긋나면 스킬이 맞다. 앞 단계가 이미 끝나 있으면 건너뛴다.
 
-그림 읽는 법: 파란 네모는 세션이 스킬로 하는 일, 초록 둥근 칸은 에이전트에 맡기는 일, 노란 육각형은 사용자가 정하는 자리, 점선은 저장소에 따로 있는 스킬이다. 번호는 아래 예시의 번호와 같다.
+그림 읽는 법: 파란 네모는 세션이 스킬로 하는 일, 초록 둥근 칸은 에이전트에 맡기는 일, 노란 육각형은 사용자가 정하는 자리다. 번호는 아래 예시의 번호와 같다.
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "padding": 7}}}%%
@@ -10,12 +10,10 @@ flowchart LR
   a["세션이<br/>스킬로 함"]:::s
   b(["에이전트에<br/>맡김"]):::a
   c{{"사용자가<br/>정함"}}:::u
-  d["저장소 전용<br/>스킬"]:::r
-  a --- b --- c --- d
+  a --- b --- c
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 ## 1. 새 기능
@@ -37,7 +35,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "할 일에 반복 설정을 넣고 싶어"
@@ -71,7 +68,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "가입 화면 안내문이 무슨 말인지 모르겠어"
@@ -105,7 +101,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "화면이 다 똑같아 보여. 색을 다시 정하자"
@@ -140,7 +135,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "가계부 앱 아이콘이 필요해"
@@ -174,7 +168,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "주인공이 우산 든 포즈 추가해 줘"
@@ -195,36 +188,33 @@ flowchart LR
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "padding": 7}}}%%
 flowchart LR
-  a["1 자리 잡기<br/>저장소 스킬"]:::r
-  b["2 장면 기준<br/>asset-gen"]:::s
-  c{{"3 장수<br/>허락"}}:::u
-  d["4 배경<br/>한 장"]:::s
-  e["5 배경에서<br/>재기"]:::s
-  f["6 소품<br/>시트"]:::s
-  g["7 놓아 보고<br/>검사"]:::s
-  h(["8 판정<br/>design-<br/>reviewer"]):::a
-  i{{"9 승인"}}:::u
-  a --> b --> c --> d --> e --> f --> g --> h --> i
-  h -. "고침" .-> f
+  a["1 자리 잡기<br/>scene-layout"]:::s
+  b{{"2 장수<br/>허락"}}:::u
+  c["3 배경<br/>asset-gen"]:::s
+  d["4 재기<br/>scene-layout"]:::s
+  e["5 소품<br/>asset-gen"]:::s
+  f["6 놓아 보고<br/>검사<br/>scene-layout"]:::s
+  g(["7 판정<br/>design-<br/>reviewer"]):::a
+  h{{"8 승인"}}:::u
+  a --> b --> c --> d --> e --> f --> g --> h
+  g -. "고침" .-> e
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "공원 배경에 벤치랑 가로등 놓은 그림 만들어 줘"
 
-1. 단색 도형으로 잡은 바닥 줄, 비워 둘 자리, 소품 자리. 점선은 킷이 아니라 저장소에 전용 스킬이 있을 때만 하는 일이다
-2. 배경과 소품에 똑같이 넣을 카메라와 빛 문장, 물건마다 실제 키
-3. 만들 최대 장수와 보낼 참고 그림
-4. 소품이 없는 배경
-5. 벤치를 세울 수 있는 면과, 그 자리에서 1m가 몇 px인지
-6. 벤치와 가로등을 한 장에 그린 시트
-7. 실제 크기로 배경에 놓은 장면. 뜨거나 가리는 것이 없는지 본다
-8. 카메라, 빛, 크기, 바닥을 줄마다 본 `통과·고침·막힘`
-9. 사용자가 장면을 보고 정한다
+1. 단색 도형으로 잡은 바닥 줄, 비워 둘 자리, 벤치와 가로등 자리
+2. 만들 최대 장수와 보낼 참고 그림
+3. 소품이 없는 배경 한 장. 카메라와 빛 문장은 소품에도 똑같이 넣는다
+4. 벤치를 세울 수 있는 면과, 그 자리에서 1m가 몇 px인지
+5. 벤치와 가로등을 한 장에 그린 시트와 투명 PNG
+6. 실제 크기로 배경에 놓은 장면. 서로 가리거나 크기가 안 맞는 곳이 없는지 본다
+7. 카메라, 빛, 크기, 바닥을 줄마다 본 `통과·고침·막힘`
+8. 사용자가 장면을 보고 정한다
 
-<sub>근거: `asset-gen` 0·3·6장(1번만 저장소 스킬)</sub>
+<sub>근거: `scene-layout`, `asset-gen` 0·3·6장</sub>
 
 ## 7. 버그 고치기
 
@@ -244,7 +234,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "알림이 두 번씩 와"
@@ -283,7 +272,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "새로 만든 화면들 검수했나? 안 했으면 해 줘"
@@ -318,7 +306,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 **예시**: "서버를 둘지 말지 정해야 해"

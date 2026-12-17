@@ -16,7 +16,7 @@ flowchart LR
   subgraph flow["세션이 스킬로 만들고 고침"]
     direction LR
     plan["<b>기획</b><br/>product-planning<br/>feature-plan<br/>interview-me<br/>product-marketing<br/>onboarding"]
-    ux["<b>UX</b><br/>screen-design<br/>information-architecture<br/>ux-writing<br/>visual-design<br/>brand-design<br/>asset-gen<br/>ux-deslop"]
+    ux["<b>UX</b><br/>screen-design<br/>information-architecture<br/>ux-writing<br/>visual-design<br/>brand-design<br/>asset-gen<br/>scene-layout<br/>ux-deslop"]
     dev["<b>개발</b><br/>implementation<br/>source-driven<br/>arch-sync<br/>archify"]
     check["<b>검토</b><br/>goldfish-review<br/>qa-round"]
     plan --> ux --> dev --> check
@@ -47,7 +47,6 @@ flowchart LR
   classDef s fill:#e7f0ff,stroke:#3b6fd4,color:#111
   classDef a fill:#dff5e6,stroke:#2f8f57,color:#111
   classDef u fill:#ffedc7,stroke:#c77d11,color:#111
-  classDef r fill:#e7f0ff,stroke:#3b6fd4,color:#111,stroke-dasharray:5 4
 ```
 
 종류별 순서와 예시: [새 기능](docs/pipelines.md#1-새-기능) · [화면 문구 고치기](docs/pipelines.md#2-화면-문구-고치기) · [색과 글자 체계 바꾸기](docs/pipelines.md#3-색과-글자-체계-바꾸기) · [로고와 앱 아이콘](docs/pipelines.md#4-로고와-앱-아이콘) · [캐릭터 그림](docs/pipelines.md#5-캐릭터-그림) · [장면 그림](docs/pipelines.md#6-장면-그림) · [버그 고치기](docs/pipelines.md#7-버그-고치기) · [만든 화면 검수](docs/pipelines.md#8-만든-화면-검수) · [큰 결정 전 검토](docs/pipelines.md#9-큰-결정-전-검토)
@@ -74,17 +73,19 @@ flowchart LR
   sd --> ag["asset-gen"] -- "그림" --> out
   sd --> vd["visual-design"] -- "모양" --> out
   sd --> bd["brand-design"] -- "색은 재료로" --> vd
+  ag <-- "배경과 자리" --> sl["scene-layout"]
   vd <-- "규칙과 어긋난 값" --> ds["ux-deslop"]
 ```
 
 | 이름 | 설명 | 이어지는 것 |
 |---|---|---|
-| **`screen-design`** | 기능을 화면으로 옮길 때 흐름, 배치, 문구, 모양, 검수를 어떤 순서로 할지 알려 준다. | 아래 여섯 스킬과 `onboarding`, `qa-round`를 부름 |
+| **`screen-design`** | 기능을 화면으로 옮길 때 흐름, 배치, 문구, 모양, 검수를 어떤 순서로 할지 알려 준다. | 아래 스킬들과 `onboarding`, `qa-round`를 부름(`scene-layout`은 `asset-gen`과 함께) |
 | `information-architecture` | 메뉴와 설정이 제자리에 있는지 화면 전체를 놓고 점검한다. | 고른 안을 `screen-design`이 화면에 옮김. 넓으면 `design-reviewer`에 나눔 |
 | `ux-writing` | 버튼, 안내문, 오류 같은 화면 글을 쓰거나 고친다. | `copy-reviewer`가 읽음. 말투가 없으면 `product-marketing` 먼저 |
 | `visual-design` | 무엇이 먼저 보일지 정하고 색, 글자 크기, 간격의 규칙을 만든다. | 규칙에 안 맞는 값은 `ux-deslop`으로. 시안은 `design-reviewer`가 봄 |
 | `brand-design` | 로고, 브랜드 색, 앱 아이콘을 정한다. | 색을 `visual-design`에 재료로 넘김 |
 | `asset-gen` | 앱에 넣을 캐릭터, 사물, 배경 그림을 AI로 만들고 자른다. | 판정은 `design-reviewer`가 이 스킬을 읽고 함 |
+| `scene-layout` | 배경 위에 물건과 캐릭터를 놓을 자리를 정하고, 가리거나 크기가 안 맞는지 검사한다. | `asset-gen`이 그린 배경을 받아 잼. 놓은 장면은 `design-reviewer`가 판정 |
 | `ux-deslop` | 화면마다 제각각인 값과 AI가 만든 티를 찾아 고르게 맞춘다. | 새 규칙이 필요하면 `visual-design`, 뜻이 모호한 글은 `ux-writing`으로 |
 
 ### 개발
